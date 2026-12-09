@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وقت للساعات</title>
+<meta name="claude:search" content="A demo online watch store in Arabic for a Moroccan shop called Waqt: men's, women's, smart and luxury wristwatches with specs, a gift-box option, a cart and a cash-on-delivery order form. Elegant look with a deep green band, brass accents and product photos. Similar to a jewellery or watch boutique e-commerce site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a refined Moroccan watch boutique, calm and precise
+   IDEA a watch case and its dial: deep green enamel, brass indices, fine minute track
+   PICTURE a large chronograph photo framed like a dial, with a live minute ring around the tag
+   COLOUR white ground, dial green #0d3b30 dominant, brass #b8893b support, ink near-black
+   TYPE Cinzel for the Latin mark + El Messiri for Arabic titles + Tajawal for text
+   LAYOUT laptop: green band, title right, framed photo left; phone: photo, title, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0f0e);--ink:light-dark(#141615,#eef0ee);--mut:light-dark(#5a605d,#a3aaa6);--soft:light-dark(#f2f4f2,#161b19);--line:light-dark(#e1e5e2,#26302c);--gr:#0d3b30;--br:#b8893b;--brl:#e2c27e;--card:light-dark(#fff,#121715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+h1,h2,h3{font-family:"El Messiri",Tajawal,sans-serif}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.demo{background:var(--brl);color:#141615;text-align:center;font-size:14px;padding:6px 16px;font-weight:700}
+.top{background:#141615;color:#eee;font-size:14px;text-align:center;padding:8px 16px;font-weight:500}
+.top span{white-space:nowrap}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:1340px;margin-inline:auto;flex-wrap:wrap}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font:700 26px/1 Cinzel,serif;letter-spacing:.12em;color:var(--gr)}
+:root[data-theme=dark] .logo b{color:var(--brl)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo b{color:var(--brl)}}
+.logo i{font:700 20px/1 "El Messiri",sans-serif;font-style:normal;color:var(--br)}
+.cats{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.cats button,.chip{border:0;background:none;color:var(--ink);padding:8px 12px;border-radius:999px;font-weight:500;min-height:40px}
+.cats button:hover,.chip:hover{background:var(--soft)}
+.cartb{border:0;background:var(--gr);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;min-height:44px;display:flex;gap:8px;align-items:center}
+.cartb em{font-style:normal;background:var(--br);color:#fff;border-radius:999px;min-width:24px;padding:0 6px;font-size:13px;line-height:24px}
+.hero{background:radial-gradient(120% 120% at 20% 50%,#14523f,var(--gr) 60%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.15;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.hero p{font-size:18px;margin:0 0 24px;max-width:30em;color:#d9e6e0}
+.ticks{position:absolute;inset-inline-start:-180px;top:50%;width:620px;height:620px;transform:translateY(-50%);opacity:.18;pointer-events:none}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1.5px solid currentColor;background:none;color:inherit;border-radius:999px;padding:12px 24px;font-weight:700;min-height:48px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.b{background:var(--br);border-color:var(--br);color:#fff}
+.btn.g{background:var(--gr);border-color:var(--gr);color:#fff}
+.frame{position:relative;aspect-ratio:4/3;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4);outline:1px solid rgba(226,194,126,.5);outline-offset:10px}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.frame img{animation:none}html{scroll-behavior:auto}}
+.tag{position:absolute;bottom:6%;inset-inline-start:5%;background:#fff;color:#141615;border-radius:16px;padding:10px 16px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.2);line-height:1.35}
+.tag small{display:block;font-weight:500;color:#666}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+.stats b{display:block;font:700 26px/1.1 "El Messiri",sans-serif;color:var(--brl)}
+.stats span{font-size:14px;color:#cfe0d8}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0;font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.catg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.catc{border:0;border-radius:22px;padding:18px;text-align:start;color:#fff;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:#111}
+.catc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.catc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,24,19,.85),rgba(0,0,0,0) 60%)}
+.catc:hover img{transform:scale(1.06)}
+.catc b{font:700 24px/1.2 "El Messiri",sans-serif;position:relative;z-index:2}
+.catc span{position:relative;z-index:2;color:var(--brl);font-weight:500}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--gr);color:#fff;border-color:var(--gr)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ph{background:var(--soft);aspect-ratio:1;display:block;position:relative;border:0;padding:0;width:100%;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.p:hover .ph img{transform:scale(1.06)}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--gr);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 12px;z-index:1}
+.badge.s{background:var(--br)}
+.pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pb h3{margin:0;font-size:19px;font-weight:700;line-height:1.35}
+.spec{display:flex;gap:6px;flex-wrap:wrap}
+.spec span{font-size:13px;background:var(--soft);border-radius:999px;padding:1px 10px;color:var(--mut);white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.price{font-weight:800;font-size:20px;white-space:nowrap}
+.price s{color:var(--mut);font-weight:500;font-size:14px;margin-inline-start:6px}
+.add{white-space:nowrap;border:1.5px solid var(--gr);background:none;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
+.add:hover{background:var(--gr);color:#fff}
+.giftb{background:var(--soft)}
+.giftb .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.giftb .im{border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:560px}
+.giftb .im img{width:100%;height:100%;object-fit:cover;display:block}
+.steps{display:grid;gap:12px;margin:20px 0}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.st i{width:44px;height:44px;border-radius:50%;background:var(--gr);color:var(--brl);display:grid;place-items:center;font-style:normal;font-weight:800}
+.st b{display:block}
+.st span{color:var(--mut);font-size:15px}
+.pack{background:var(--gr);color:#fff}
+.pack .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.pack .im{border-radius:26px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.pack .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pack ul{padding:0;margin:16px 0;list-style:none;display:grid;gap:6px;color:#dbe8e2}
+.pack li::before{content:"◆";color:var(--brl);margin-inline-end:10px;font-size:12px}
+.big{font:700 clamp(36px,5vw,52px)/1 "El Messiri",sans-serif;white-space:nowrap;color:var(--brl)}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.w{border:1px solid var(--line);border-radius:20px;padding:20px}
+.w svg{width:40px;height:40px;color:var(--br)}
+.w h3{margin:10px 0 4px;font-size:19px}
+.w p{margin:0;color:var(--mut);font-size:15px}
+.sz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:800}
+.voice{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.v{border:1.5px dashed var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;color:var(--mut)}
+.v i{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;font-style:normal}
+.wave{display:flex;gap:3px;align-items:center;height:30px;flex:1}
+.wave b{flex:1;background:var(--line);border-radius:2px}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:800;cursor:pointer;font-size:17px}
+details p{margin:8px 0 0;color:var(--mut)}
+footer{background:#0a1f1a;color:#dfe8e4}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer h4{margin:0 0 10px;color:#fff;font-family:"El Messiri",sans-serif}
+footer a{display:block;text-decoration:none;color:#a9bab3;padding:3px 0}
+footer a:hover{color:var(--brl)}
+footer .logo b{color:var(--brl)}
+.copy{border-top:1px solid #1d3a32;margin-top:28px;padding-top:16px;font-size:14px;color:#8fa29a;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none}
+.ov.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:var(--bg);z-index:50;transform:translateX(-105%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:22px}
+.x{border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:20px}
+.db{padding:16px 20px;overflow:auto;flex:1}
+.ci{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci .ph{border-radius:12px}
+.ci small{color:var(--mut);display:block}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink)}
+.df{padding:16px 20px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+.err{color:#d61f1f;font-size:14px;min-height:1.2em}
+.full{width:100%;justify-content:center;font-size:17px}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:60;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--bg);border-radius:26px;width:min(900px,100%);max-height:calc(100% - 20px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);position:relative}
+.mbox .ph{aspect-ratio:auto;min-height:340px;height:100%}
+.mi{padding:24px;display:flex;flex-direction:column;gap:12px}
+.mi h3{margin:0;font-size:28px;line-height:1.2}
+.mi dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.mi dt{color:var(--mut)}
+.mi dd{margin:0;font-weight:700}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-weight:500;margin:0}
+.opt input{width:22px;height:22px;accent-color:var(--gr);flex:none}
+.mx{position:absolute;top:12px;inset-inline-end:12px;z-index:2}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--gr);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:70;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.catg,.why{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}.sz{grid-template-columns:1fr}}
+@media(max-width:760px){.hero .wrap,.pack .wrap,.giftb .wrap{grid-template-columns:1fr}.hero .frame{order:-1}.cats{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}.cats button{flex:none}.nav .cartb{margin-inline-start:auto}.mbox{grid-template-columns:1fr}.mbox .ph{min-height:0;aspect-ratio:1}.giftb .im{aspect-ratio:4/3}}
+@media(max-width:480px){.catc{min-height:180px}.catc b{font-size:20px}.why{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.pb{padding:12px}.pb h3{font-size:16px}.add{width:100%}.stats{gap:18px}}
+</style>
+</head>
+<body>
+<div class="demo">نموذج تجريبي: البراند والمنتوجات والأثمنة هنا مثال فقط</div>
+<div class="top"><span>الدفع عند الاستلام</span> · <span>ضمان سنتين</span> · <span>التوصيل لكل المدن خلال 24–72 ساعة</span> · <span>علبة هدية متوفرة</span></div>
+<header><nav class="nav">
+  <a class="logo" href="#"><b>WAQT</b><i>وقت</i></a>
+  <div class="cats" id="cats"></div>
+  <button class="cartb" id="openCart" aria-label="السلة">السلة <em id="cnt">0</em></button>
+</nav></header>
+
+<section class="hero band">
+  <svg class="ticks" viewBox="0 0 200 200" aria-hidden="true" id="ticks"></svg>
+  <div class="wrap">
+    <div>
+      <h1>الوقت ديالك يستاهل ساعة مزيانة</h1>
+      <p>ساعات رجالية ونسائية، كلاسيك وذكية، مختارة بعناية. كل ساعة مع ضمان سنتين، وكتخلص غير ملي توصلك.</p>
+      <div class="btns"><a class="btn b" href="#shop">اكتشف الساعات</a><a class="btn" href="#gift">ساعة كهدية</a></div>
+      <div class="stats"><div><b>20</b><span>موديل</span></div><div><b>سنتين</b><span>ضمان على كل ساعة</span></div><div><b>24–72س</b><span>التوصيل</span></div></div>
+    </div>
+    <div class="frame"><img src="img/hero.jpg" alt="ساعة كرونوغراف بسوار جلد على خلفية سوداء" fetchpriority="high"><div class="tag">كرونوغراف أوتوماتيك<small>جلد طبيعي · 2,490 د.م.</small></div></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><h2>تسوق حسب النوع</h2></div>
+  <div class="catg" id="catg"></div>
+</div></section>
+
+<section class="band" id="shop" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 id="shopT">كل الساعات</h2><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band giftb" id="gift"><div class="wrap">
+  <div class="im"><img src="img/gift.jpg" alt="يد شادة ساعة كلاسيكية بسوار جلد" loading="lazy"></div>
+  <div>
+    <h2>بغيتي تهادي شي حد؟ حنا نوجدوها ليك</h2>
+    <p style="color:var(--mut)">مناسبة، عيد ميلاد، نجاح ولا خطوبة. اختار الساعة، وحنا نتكلفو بالباقي.</p>
+    <div class="steps">
+      <div class="st"><i>1</i><div><b>اختار الساعة</b><span>من أي قسم، وكلمنا إلا محتار.</span></div></div>
+      <div class="st"><i>2</i><div><b>زيد علبة الهدية</b><span>علبة فاخرة مع كارطة مكتوبة باليد، بـ49 د.م.</span></div></div>
+      <div class="st"><i>3</i><div><b>كتوصل مغلفة</b><span>نيشان لعند الشخص، والثمن ما كيبانش فالطرد.</span></div></div>
+    </div>
+    <a class="btn g" href="#shop">اختار الهدية</a>
+  </div>
+</div></section>
+
+<section class="band pack" id="pack"><div class="wrap">
+  <div>
+    <h2>باك الزوج: ساعة ليه وساعة ليها</h2>
+    <ul><li>جوج ساعات متناسقين، رجالي ونسائي</li><li>علبة هدية مشتركة فابور</li><li>توصيل مجاني لأي مدينة</li></ul>
+    <div class="big">1,990 د.م.</div>
+    <p style="margin:6px 0 20px;color:#cfe0d8">بدل 2,480 د.م. · كتوفر 490 د.م.</p>
+    <button class="btn b" id="packBtn">زيد الباك للسلة</button>
+  </div>
+  <div class="im"><img src="img/pack.jpg" alt="ساعة بميناء أزرق وسوار جلد تحت الضو" loading="lazy"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><h2>علاش وقت</h2></div>
+  <div class="why">
+    <div class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>ضمان سنتين</h3><p>على الماكينة ديال كل ساعة، والتصليح عندنا.</p></div>
+    <div class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>الدفع عند الاستلام</h3><p>كتشوف الساعة وكتجربها، عاد كتخلص.</p></div>
+    <div class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>تقاد السوار فابور</h3><p>كنقادو الطول ديال السوار المعدني قبل الإرسال.</p></div>
+    <div class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>توصيل 24–72 ساعة</h3><p>لكل المدن، مع مكالمة تأكيد قبل الإرسال.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap sz">
+  <div>
+    <h2>شمن قطر يناسبك؟</h2>
+    <p style="color:var(--mut)">قيس دورة اليد بخيط ولا متر ديال الخياطة فوق عظمة المعصم، وشوف القطر لي كيناسبك.</p>
+  </div>
+  <div class="tbl"><table><thead><tr><th>دورة اليد (سم)</th><th>القطر المناسب (مم)</th><th>الإحساس</th></tr></thead><tbody id="sizeT"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><h2>شنو كيقولو الزبناء</h2></div>
+  <div class="voice" id="voice"></div>
+  <p class="note">فالموقع الحقيقي، هنا كيتحطو الرسائل الصوتية الحقيقية ديال زبناء المحل (واتساب، إنستغرام)، بالسمية والمدينة.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:820px">
+  <h2 style="margin-bottom:10px">أسئلة شائعة</h2>
+  <details open><summary>واش الساعات أصلية؟</summary><p>كل ساعة كتجي مع الكارطة ديال الضمان والعلبة ديالها، وكتقدر تفحصها قبل ما تخلص.</p></details>
+  <details><summary>كيفاش نخلص؟</summary><p>الدفع عند الاستلام فقط، لعامل التوصيل ملي توصلك الساعة.</p></details>
+  <details><summary>واش كتقادو السوار؟</summary><p>إيه، عطينا دورة اليد فالمكالمة ديال التأكيد وكنقادوه قبل الإرسال، فابور.</p></details>
+  <details><summary>شنو كيغطي الضمان؟</summary><p>الماكينة والعيوب ديال الصنع لمدة سنتين. الزجاج المهرس والسوار المقطوع ما داخلينش.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><a class="logo" href="#"><b>WAQT</b><i>وقت</i></a><p style="color:#a9bab3;max-width:28em">ساعات مختارة لكل مناسبة. التوصيل لكل المغرب والدفع عند الاستلام.</p><p style="color:#a9bab3">الطلبات: 0600-000000 (رقم مثال)</p></div>
+  <div><h4>المتجر</h4><a href="#shop">كل الساعات</a><a href="#pack">العروض</a><a href="#gift">الهدايا</a></div>
+  <div><h4>المساعدة</h4><a href="#">أسئلة شائعة</a><a href="#">التوصيل والإرجاع</a><a href="#">الضمان</a></div>
+  <div><h4>قانوني</h4><a href="#">الشروط العامة للبيع</a><a href="#">سياسة الخصوصية</a></div>
+</div><div class="wrap copy"><span>© 2026 وقت · التصاور من Unsplash</span><span>الدفع عند الاستلام فكل المغرب</span></div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="السلة"><div class="dh"><h3 id="dTitle">السلة</h3><button class="x" id="closeCart" aria-label="سد">✕</button></div><div class="db" id="db"></div><div class="df" id="df"></div></aside>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const P=[
+{id:'l1',n:'كلاسيك ذهبي بميناء قهوي',c:'lux',p:3490,d:41,s:'ستانلس ذهبي',m:'أوتوماتيك',wr:'100م',b:'الأكثر مبيعاً'},
+{id:'m1',n:'كرونوغراف بانضا جلد قهوي',c:'men',p:1290,d:42,s:'جلد طبيعي',m:'كوارتز',wr:'50م',b:'جديد'},
+{id:'m2',n:'سبور فضي بسوار معدني',c:'men',p:1590,d:43,s:'ستانلس',m:'كوارتز',wr:'100م'},
+{id:'w1',n:'كرونوغراف روز غولد',c:'women',p:1390,d:36,s:'جلد روز',m:'كوارتز',wr:'30م',b:'جديد'},
+{id:'s1',n:'ساعة ذكية كحلة',c:'smart',p:1890,d:44,s:'سيليكون',m:'شاشة AMOLED',wr:'50م'},
+{id:'l2',n:'غطاس ميناء كحل',c:'lux',p:2990,o:3390,d:41,s:'ستانلس',m:'أوتوماتيك',wr:'300م',b:'-12%'},
+{id:'m3',n:'كلاسيك فضي ميناء كحل',c:'men',p:1790,d:40,s:'ستانلس',m:'أوتوماتيك',wr:'100م'},
+{id:'w2',n:'رقيقة بميناء أزرق',c:'women',p:890,d:32,s:'جلد قهوي',m:'كوارتز',wr:'30م'},
+{id:'s2',n:'ساعة ذكية بيضاء',c:'smart',p:2190,d:41,s:'نايلون',m:'شاشة AMOLED',wr:'50م',b:'جديد'},
+{id:'m4',n:'كرونوغراف تيتان كحل',c:'men',p:1990,o:2290,d:44,s:'جلد كحل',m:'كوارتز',wr:'100م',b:'-13%'},
+{id:'l3',n:'غطاس برتقالي ورمادي',c:'lux',p:3290,d:43,s:'ستانلس',m:'أوتوماتيك',wr:'300م'},
+{id:'w3',n:'مينيمال بيضاء',c:'women',p:790,d:36,s:'جلد رمادي',m:'كوارتز',wr:'30م'},
+{id:'s3',n:'سوار رياضي ذكي',c:'smart',p:390,d:20,s:'سيليكون',m:'شاشة ملونة',wr:'50م'},
+{id:'m5',n:'كرونوغراف كحل مطفي',c:'men',p:1490,d:45,s:'ستانلس كحل',m:'كوارتز',wr:'50م'},
+{id:'l4',n:'كلاسيك فضي ميناء كريمي',c:'lux',p:2790,d:39,s:'ستانلس',m:'أوتوماتيك',wr:'100م'},
+{id:'w4',n:'ذهبي بميناء أزرق',c:'women',p:1190,d:34,s:'ستانلس كحل',m:'كوارتز',wr:'50م',b:'جديد'},
+{id:'s4',n:'ساعة ذكية سبور',c:'smart',p:1690,o:1890,d:44,s:'سيليكون',m:'شاشة AMOLED',wr:'50م',b:'-10%'},
+{id:'m6',n:'فضي بسوار جلد بني',c:'men',p:990,d:40,s:'جلد بني',m:'كوارتز',wr:'30م'},
+{id:'l5',n:'كرونوغراف سبور ميناء أبيض',c:'lux',p:2490,d:42,s:'جلد كحل',m:'أوتوماتيك',wr:'100م'},
+{id:'l6',n:'ميناء أبيض وسوار أزرق',c:'lux',p:2190,d:40,s:'جلد أزرق',m:'أوتوماتيك',wr:'50م'}
+];
+const CAT={all:'الكل',men:'رجالي',women:'نسائي',smart:'ساعات ذكية',lux:'كلاسيك فاخر'};
+const mad=n=>n.toLocaleString('en-US')+' د.م.';
+const GIFT=49;
+const im=(p,lazy=1)=>`<img src="img/${p.id}.jpg" alt="${p.n}"${lazy?' loading="lazy"':''}>`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let filt='all',cart=[];
+try{cart=JSON.parse(localStorage.getItem('wq-cart')||'[]')}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('wq-cart',JSON.stringify(cart))}catch(e){}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+
+$('#ticks').innerHTML='<circle cx="100" cy="100" r="96" fill="none" stroke="#e2c27e" stroke-width=".6"/>'+Array.from({length:60},(_,i)=>{const a=i*6*Math.PI/180,r1=i%5?90:84,r2=94;return `<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="#e2c27e" stroke-width="${i%5?.6:1.6}"/>`}).join('');
+$('#cats').innerHTML=Object.keys(CAT).filter(k=>k!=='all').map(k=>`<button data-c="${k}">${CAT[k]}</button>`).join('')+'<button data-go="gift">الهدايا</button>';
+const rep={men:'m2',women:'w1',smart:'s1',lux:'l1'};
+$('#catg').innerHTML=Object.keys(rep).map(k=>`<button class="catc" data-c="${k}">${im({id:rep[k],n:CAT[k]})}<b>${CAT[k]}</b><span>${P.filter(p=>p.c===k).length} موديلات</span></button>`).join('');
+$('#filters').innerHTML=Object.keys(CAT).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${k===filt}">${CAT[k]}</button>`).join('');
+$('#sizeT').innerHTML=[['14–15','28–34','رقيقة وخفيفة'],['15–16.5','34–38','متوازنة'],['16.5–18','38–42','كلاسيك'],['18–19.5','42–44','حاضرة'],['+19.5','44–46','كبيرة وبارزة']].map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+$('#voice').innerHTML=[1,2,3,4].map(()=>`<div class="v"><i>▶</i><div class="wave">${Array.from({length:22},(_,i)=>`<b style="height:${20+Math.round(Math.abs(Math.sin(i*1.3))*80)}%"></b>`).join('')}</div></div>`).join('');
+
+function card(p){return `<article class="p"><button class="ph" data-open="${p.id}" aria-label="شوف ${p.n}">${p.b?`<span class="badge ${p.o?'s':''}">${p.b}</span>`:''}${im(p)}</button>
+<div class="pb"><h3>${p.n}</h3><div class="spec"><span>${p.c==='smart'&&p.d<30?'سوار':p.d+' مم'}</span><span>${p.s}</span><span>${p.m}</span></div>
+<div class="row"><span class="price">${mad(p.p)}${p.o?`<s>${mad(p.o)}</s>`:''}</span><button class="add" data-open="${p.id}">شوف التفاصيل</button></div></div></article>`}
+function renderGrid(){const list=P.filter(p=>filt==='all'||p.c===filt);$('#grid').innerHTML=list.map(card).join('');$('#shopT').textContent=filt==='all'?'كل الساعات':CAT[filt];document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt))}
+function setF(f){filt=f;renderGrid();$('#shop').scrollIntoView()}
+
+let cur=null;
+function openModal(id){cur=P.find(p=>p.id===id);const p=cur;
+  $('#mbox').innerHTML=`<button class="x mx" id="mClose" aria-label="سد">✕</button><div class="ph">${im(p,0)}</div><div class="mi"><span style="color:var(--mut)">${CAT[p.c]}</span><h3>${p.n}</h3><div class="price">${mad(p.p)}${p.o?`<s>${mad(p.o)}</s>`:''}</div>
+<dl><dt>القطر</dt><dd>${p.c==='smart'&&p.d<30?'سوار رياضي':p.d+' مم'}</dd><dt>السوار</dt><dd>${p.s}</dd><dt>الماكينة</dt><dd>${p.m}</dd><dt>ضد الما</dt><dd>${p.wr}</dd><dt>الضمان</dt><dd>سنتين</dd></dl>
+<label class="opt" for="giftChk"><input type="checkbox" id="giftChk"> زيد علبة هدية مع كارطة (+${GIFT} د.م.)</label>
+<button class="btn g full" id="mAdd">زيد للسلة</button><span style="color:var(--mut);font-size:14px">الدفع عند الاستلام · تقاد السوار فابور</span></div>`;
+  $('#modal').classList.add('on');$('#ov').classList.add('on')}
+function closeAll(){$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#ov').classList.remove('on')}
+
+const count=()=>cart.reduce((a,b)=>a+b.q,0);
+const total=()=>cart.reduce((a,b)=>a+b.q*b.p,0);
+let step='cart';
+function renderCart(){$('#cnt').textContent=count();
+  if(step==='done')return;
+  if(!cart.length){$('#dTitle').textContent='السلة';$('#db').innerHTML='<div class="empty">السلة خاوية.<br>اختار شي ساعة وزيدها هنا.</div>';$('#df').innerHTML='';return}
+  if(step==='cart'){$('#dTitle').textContent='السلة ('+count()+')';
+    $('#db').innerHTML=cart.map((it,i)=>`<div class="ci"><div class="ph">${im({id:it.img,n:it.n})}</div><div><b>${esc(it.n)}</b><small>${esc(it.d)}</small><b>${mad(it.p)}</b></div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="نقص">−</button><span>${it.q}</span><button data-q="${i}" data-d="1" aria-label="زيد">+</button></div></div>`).join('');
+    $('#df').innerHTML=`<div class="tot"><span>المجموع</span><span>${mad(total())}</span></div><p style="margin:0 0 12px;color:var(--mut);font-size:14px">رسوم التوصيل حسب المدينة، كتأكد فالمكالمة.</p><button class="btn g full" id="toForm">كمل الطلب</button>`}
+  else if(step==='form'){$('#dTitle').textContent='معلومات التوصيل';
+    $('#db').innerHTML=`<form id="of" novalidate><label for="fn">الاسم الكامل</label><input id="fn" autocomplete="name"><div class="err" id="e-fn"></div>
+<label for="fp">رقم الهاتف</label><input id="fp" inputmode="tel" placeholder="06 00 00 00 00" dir="ltr" style="text-align:right"><div class="err" id="e-fp"></div>
+<label for="fc">المدينة</label><select id="fc"><option value="">اختار المدينة</option>${['الدار البيضاء','الرباط','مراكش','فاس','طنجة','أكادير','مكناس','وجدة','القنيطرة','تطوان','آسفي','الجديدة','بني ملال','العيون','مدينة أخرى'].map(c=>`<option>${c}</option>`).join('')}</select><div class="err" id="e-fc"></div>
+<label for="fa">العنوان</label><input id="fa" autocomplete="street-address"><div class="err" id="e-fa"></div>
+<label for="fw">دورة اليد (اختياري، باش نقادو السوار)</label><input id="fw" inputmode="decimal" placeholder="مثلا 17 سم"></form>`;
+    $('#df').innerHTML=`<div class="tot"><span>المجموع</span><span>${mad(total())}</span></div><button class="btn g full" id="submit">أكد الطلب · الدفع عند الاستلام</button><button class="btn full" id="back" style="margin-top:8px">رجع للسلة</button>`}
+}
+function addItem(it){const f=cart.find(x=>x.key===it.key);f?f.q++:cart.push({...it,q:1});save();step='cart';renderCart();toast('تزادت للسلة ✓')}
+function submit(){const v=i=>$('#'+i).value.trim();let ok=true;
+  const chk=(i,c,m)=>{$('#e-'+i).textContent=c?'':m;if(!c)ok=false};
+  chk('fn',v('fn').length>=3,'كتب الاسم الكامل');
+  chk('fp',/^0[5-7]\d{8}$/.test(v('fp').replace(/\s/g,'')),'رقم مغربي من 10 أرقام، كيبدا بـ 06 ولا 07');
+  chk('fc',!!v('fc'),'اختار المدينة');chk('fa',v('fa').length>=6,'كتب العنوان');
+  if(!ok)return;
+  const no='WQ-'+Math.floor(10000+Math.random()*89999),name=v('fn'),tot=total();
+  step='done';cart=[];save();$('#cnt').textContent=0;$('#dTitle').textContent='شكراً!';
+  $('#db').innerHTML=`<div class="empty" style="color:var(--ink)"><div style="font-size:52px;color:var(--br)">✓</div><h3 style="margin:6px 0">توصلنا بالطلب ديالك</h3><p>${esc(name)}، رقم الطلب <b dir="ltr">${no}</b> · ${mad(tot)}</p><p style="color:var(--mut)">غادي نعيطو ليك باش نأكدو الطلب قبل الإرسال. (فهاد النموذج ما كيتصيفط والو)</p></div>`;
+  $('#df').innerHTML='<button class="btn g full" id="again">رجع للمتجر</button>'}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if(d.c){setF(d.c)}
+  else if(d.go){$('#'+d.go).scrollIntoView()}
+  else if(d.f){filt=d.f;renderGrid()}
+  else if(d.open){openModal(d.open)}
+  else if(d.q!==undefined){const it=cart[+d.q];it.q+=+d.d;if(it.q<1)cart.splice(+d.q,1);save();renderCart()}
+  else if(t.id==='mAdd'){const g=$('#giftChk').checked;addItem({key:cur.id+(g?'g':''),img:cur.id,n:cur.n,d:g?'مع علبة هدية':'بلا علبة هدية',p:cur.p+(g?GIFT:0)});closeAll()}
+  else if(t.id==='mClose'||t.id==='closeCart'){closeAll()}
+  else if(t.id==='openCart'){if(step==='done')step='cart';renderCart();$('#drawer').classList.add('on');$('#ov').classList.add('on')}
+  else if(t.id==='packBtn'){addItem({key:'pack',img:'pack',n:'باك الزوج',d:'جوج ساعات · الموديلات كتأكد فالمكالمة',p:1990})}
+  else if(t.id==='toForm'){step='form';renderCart()}
+  else if(t.id==='back'){step='cart';renderCart()}
+  else if(t.id==='submit'){submit()}
+  else if(t.id==='again'){step='cart';closeAll();renderCart()}
+});
+$('#ov').addEventListener('click',closeAll);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+renderGrid();renderCart();
+}
+</script>
+</body>
+</html>

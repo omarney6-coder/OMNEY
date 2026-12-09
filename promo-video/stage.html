@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Promo stage</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Cairo,sans-serif;color:#fff;background:#0b0b0d}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.scene.on{opacity:1}
+.bg{position:absolute;inset:0}
+.title{position:absolute;inset-inline:70px;text-align:center}
+h1{font-size:92px;line-height:1.15;margin:0;font-weight:900}
+h2{font-size:64px;line-height:1.2;margin:0;font-weight:900}
+p{font-size:40px;margin:18px 0 0;font-weight:600;opacity:.9}
+.pop{transform:translateY(40px) scale(.96);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.on .pop{transform:none;opacity:1}
+.d1{transition-delay:.25s}.d2{transition-delay:.5s}.d3{transition-delay:.75s}.d4{transition-delay:1s}.d5{transition-delay:1.25s}
+.phone{position:absolute;left:50%;top:310px;width:390px;height:800px;transform:translateX(-50%) scale(1.76);transform-origin:top center;border-radius:46px;background:#000;padding:12px;box-shadow:0 50px 90px rgba(0,0,0,.55)}
+.phone iframe{width:366px;height:776px;border:0;border-radius:36px;background:#fff;display:block}
+.cap{position:absolute;top:90px;inset-inline:60px;text-align:center}
+.cap b{display:inline-block;background:#fff;color:#111;border-radius:999px;padding:8px 34px;font-size:46px;font-weight:900}
+.cap span{display:block;font-size:38px;font-weight:700;margin-top:14px}
+.hint{position:absolute;bottom:58px;inset-inline:0;text-align:center;font-size:40px;font-weight:800;transition:opacity .4s}
+.feat{position:absolute;top:520px;inset-inline:110px;display:grid;gap:30px}
+.feat div{display:flex;align-items:center;gap:30px;font-size:50px;font-weight:800;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:30px;padding:26px 34px}
+.feat i{width:84px;height:84px;border-radius:50%;background:#ff4f1f;display:grid;place-items:center;font-style:normal;font-size:46px;flex:none}
+.duo{position:absolute;top:560px;left:0;right:0;height:820px}
+.mini{position:absolute;width:390px;height:800px;border-radius:46px;background:#000;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.6);transform-origin:top center}
+.mini iframe{width:366px;height:776px;border:0;border-radius:36px;display:block;pointer-events:none}
+.cta{display:inline-block;background:#ff4f1f;color:#fff;border-radius:999px;padding:22px 60px;font-size:54px;font-weight:900;margin-top:40px}
+</style>
+</head>
+<body>
+<!-- 1 intro -->
+<section class="scene" id="s1"><div class="bg" style="background:radial-gradient(90% 60% at 50% 40%,#2a2a33,#0b0b0d)"></div>
+  <div class="title" style="top:620px">
+    <h1 class="pop">كتبيع أونلاين؟</h1>
+    <h2 class="pop d2" style="color:#ff4f1f;margin-top:30px">خاص البراند ديالك<br>سيت بحال هادا</h2>
+    <p class="pop d3">شوف شنو كنصاوبو 👇</p>
+  </div>
+</section>
+<!-- 2 zanka -->
+<section class="scene" id="s2"><div class="bg" style="background:linear-gradient(160deg,#ff6a3d,#e8400f)"></div>
+  <div class="cap pop"><b>متجر سبرديلات</b><span>براند: زنقة</span></div>
+  <div class="phone"><iframe id="f1" src="/demo-sneakers/index.html"></iframe></div>
+  <div class="hint" id="h1">التصميم · المنتوجات · السلة</div>
+</section>
+<!-- 3 waqt -->
+<section class="scene" id="s3"><div class="bg" style="background:radial-gradient(120% 80% at 50% 30%,#165a46,#0a2a22)"></div>
+  <div class="cap pop"><b style="color:#0d3b30">متجر ساعات</b><span style="color:#e2c27e">براند: وقت</span></div>
+  <div class="phone"><iframe id="f2" src="/demo-watches/index.html"></iframe></div>
+  <div class="hint" id="h2" style="color:#e2c27e">ستايل فاخر · علبة هدية · الطلب</div>
+</section>
+<!-- 4 features -->
+<section class="scene" id="s4"><div class="bg" style="background:#0b0b0d"></div>
+  <div class="title" style="top:250px"><h2 class="pop">كل سيت كيكون فيه</h2></div>
+  <div class="feat">
+    <div class="pop d1"><i>✓</i>براند وتصميم خاص بيك</div>
+    <div class="pop d2"><i>✓</i>الدفع عند الاستلام</div>
+    <div class="pop d3"><i>✓</i>فورمولير الطلب والسلة</div>
+    <div class="pop d4"><i>✓</i>كيبان مزيان فالتيليفون</div>
+    <div class="pop d5"><i>✓</i>سهل وسريع للزبون</div>
+  </div>
+</section>
+<!-- 5 outro -->
+<section class="scene" id="s5"><div class="bg" style="background:radial-gradient(90% 60% at 50% 30%,#2a2a33,#0b0b0d)"></div>
+  <div class="title" style="top:170px"><h2 class="pop">جوج براندات، جوج ستايلات</h2></div>
+  <div class="duo">
+    <div class="mini pop d1" style="left:120px;transform:rotate(-6deg) scale(1.02)"><iframe src="/demo-sneakers/index.html" tabindex="-1"></iframe></div>
+    <div class="mini pop d2" style="right:120px;transform:rotate(6deg) scale(1.02)"><iframe src="/demo-watches/index.html" tabindex="-1"></iframe></div>
+  </div>
+  <div class="title" style="top:1480px">
+    <h2 class="pop d3">بغيتي سيت للبراند ديالك؟</h2>
+    <div class="pop d4"><span class="cta">صيفط لينا ميساج</span></div>
+  </div>
+</section>
+<script>
+{
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const show=id=>{document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id))};
+const doc=id=>document.getElementById(id).contentDocument;
+const win=id=>document.getElementById(id).contentWindow;
+function scrollTo(id,y,ms){const w=win(id),y0=w.scrollY,t0=performance.now();return new Promise(r=>{const step=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;w.scrollTo(0,y0+(y-y0)*e);k<1?requestAnimationFrame(step):r()};requestAnimationFrame(step)})}
+const click=(id,sel)=>{const el=doc(id).querySelector(sel);if(el)el.click()};
+const top=(id,sel)=>{const el=doc(id).querySelector(sel);return el?el.getBoundingClientRect().top+win(id).scrollY:0};
+async function type(id,sel,text){const el=doc(id).querySelector(sel);if(!el)return;el.focus();for(const ch of text){el.value+=ch;el.dispatchEvent(new Event('input',{bubbles:true}));await wait(70)}}
+async function run(){
+  document.querySelectorAll('iframe').forEach(f=>{try{const st=f.contentDocument.createElement('style');st.textContent='.demo{display:none!important}';f.contentDocument.head.appendChild(st)}catch(e){}});
+  for(const f of ['f1','f2'])try{win(f).localStorage.clear()}catch(e){}
+  show('s1');await wait(3600);
+  // Zanka
+  show('s2');win('f1').scrollTo(0,0);await wait(1600);
+  await scrollTo('f1',top('f1','#catg')-90,2200);await wait(700);
+  await scrollTo('f1',top('f1','#grid')-80,1600);await wait(700);
+  click('f1','#grid [data-open="s1"]');await wait(1200);
+  click('f1','[data-size="42"]');await wait(700);
+  click('f1','#mAdd');await wait(900);
+  click('f1','#openCart');await wait(1400);
+  click('f1','#toForm');await wait(700);
+  await type('f1','#fn','سعيد العلوي');await type('f1','#fp','0612345678');await wait(800);
+  // Waqt
+  show('s3');win('f2').scrollTo(0,0);await wait(1800);
+  await scrollTo('f2',top('f2','#catg')-90,2200);await wait(700);
+  await scrollTo('f2',top('f2','#grid')-80,1600);await wait(700);
+  click('f2','#grid [data-open="l1"]');await wait(1400);
+  click('f2','#giftChk');await wait(800);
+  click('f2','#mAdd');await wait(900);
+  await scrollTo('f2',top('f2','#gift')-70,1600);await wait(1200);
+  click('f2','#openCart');await wait(1800);
+  show('s4');await wait(4600);
+  show('s5');await wait(5200);
+  document.title='DONE';
+}
+window.addEventListener('load',()=>setTimeout(run,600));
+}
+</script>
+</body>
+</html>
