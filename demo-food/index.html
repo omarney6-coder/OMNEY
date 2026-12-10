@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNINA · بنينة — بيتزا، برغر، طاكوس، سوشي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d62828;--ink:#fff;--accent:#ffd23f;--dark:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:80px}
+html,body{overflow-x:clip}
+body{font-family:Cairo,system-ui,sans-serif;background:#0f0f0f;color:#fff}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:0}
+.en{font-family:Anton,Impact,sans-serif;letter-spacing:.01em;direction:ltr;unicode-bidi:isolate}
+.demo{background:#ffd23f;color:#111;text-align:center;font-size:13px;font-weight:700;padding:6px 10px}
+
+/* header */
+#topbar{position:fixed;top:0;inset-inline:0;z-index:50}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;transition:background .3s,padding .3s}
+header.solid{background:rgba(15,15,15,.92);backdrop-filter:blur(8px);padding:12px 4vw}
+.logo{font-family:Anton,sans-serif;font-size:30px;color:#fff;text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo small{font-family:Cairo;font-weight:900;font-size:16px;color:var(--accent)}
+nav a{color:#fff;text-decoration:none;font-weight:700;margin-inline:14px;opacity:.85}
+nav a:hover{opacity:1;color:var(--accent)}
+.cartbtn{background:#fff;color:#111;font-weight:900;border-radius:40px;padding:10px 18px;display:flex;gap:8px;align-items:center}
+.cartbtn b{background:var(--bg);color:#fff;border-radius:20px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;transition:background .6s}
+
+/* hero slider */
+.hero{position:relative;height:100vh;min-height:640px;background:var(--bg);color:var(--ink);overflow:hidden;transition:background-color .8s cubic-bezier(.7,0,.3,1),color .6s}
+.giant{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.giant span{font-family:Anton,sans-serif;font-size:min(31vw,420px);line-height:.8;color:currentColor;opacity:.13;white-space:nowrap;transition:transform .9s cubic-bezier(.7,0,.3,1),opacity .5s}
+.hero.out .giant span{transform:translateY(40%);opacity:0}
+.plate{position:absolute;top:50%;left:50%;width:min(52vh,46vw);aspect-ratio:1;transform:translate(-50%,-46%);z-index:2}
+.plate .disc{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.12);transition:transform 1s cubic-bezier(.7,0,.3,1),opacity .6s}
+.plate .disc img{width:100%;height:100%;object-fit:cover}
+.hero.out .plate .disc{transform:rotate(-140deg) scale(.4);opacity:0}
+.hero.in .plate .disc{animation:spinIn 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes spinIn{from{transform:rotate(160deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
+.plate .ring{position:absolute;inset:-34px;animation:rot 22s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.plate .ring text{font-family:Anton;font-size:13px;letter-spacing:5px;fill:currentColor;opacity:.7}
+.floaty{position:absolute;width:min(13vh,11vw);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:3;animation:bob 5s ease-in-out infinite;transition:opacity .5s,transform .8s}
+.floaty img{width:100%;height:100%;object-fit:cover}
+.floaty.a{top:20%;right:16%}
+.floaty.b{bottom:16%;left:15%;animation-delay:-2.5s;width:min(10vh,9vw)}
+.hero.out .floaty{opacity:0}
+@keyframes bob{50%{transform:translateY(-16px) rotate(8deg)}}
+.slideinfo{position:absolute;bottom:7vh;right:4vw;z-index:4;max-width:360px;transition:transform .7s,opacity .5s}
+.hero.out .slideinfo{transform:translateY(30px);opacity:0}
+.num{font-family:Anton;font-size:22px;opacity:.8}
+.num i{font-style:normal;opacity:.5;font-size:16px}
+.slideinfo h1{font-size:clamp(28px,3.6vw,46px);font-weight:900;line-height:1.15;margin:4px 0 8px}
+.slideinfo p{opacity:.85;line-height:1.7;font-size:15px}
+.priceRow{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.price{font-family:Anton;font-size:34px}
+.price small{font-family:Cairo;font-size:15px;font-weight:700}
+.add{background:var(--ink);color:var(--bg);font-weight:900;padding:13px 24px;border-radius:40px;font-size:16px;transition:transform .2s,background .6s,color .6s}
+.add:hover{transform:scale(1.06)}
+.ctrl{position:absolute;bottom:7vh;left:4vw;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:56px;height:56px;border-radius:50%;background:transparent;border:2px solid currentColor;color:inherit;font-size:22px;transition:background .2s}
+.arrows button:hover{background:rgba(255,255,255,.18)}
+.dots{display:flex;gap:8px;direction:ltr}
+.dots button{width:10px;height:10px;border-radius:10px;background:currentColor;opacity:.35;transition:width .4s,opacity .4s;color:inherit}
+.dots button.on{width:34px;opacity:1}
+.tagline{position:absolute;top:16vh;right:4vw;z-index:4;font-family:Anton;font-size:15px;letter-spacing:3px;opacity:.75}
+.scrollhint{position:absolute;bottom:2.5vh;left:50%;transform:translateX(-50%);font-size:12px;opacity:.6;z-index:4;letter-spacing:2px}
+
+/* marquee */
+.marquee{background:var(--accent);color:#111;overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg);margin:-14px -10px 0;position:relative;z-index:5;direction:ltr}
+.marquee div{display:inline-block;animation:mq 26s linear infinite;font-family:Anton;font-size:34px}
+.marquee span{margin:0 24px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* craving section */
+.crave{position:relative;min-height:120vh;background:#0f0f0f;display:grid;place-items:center;overflow:hidden;padding:120px 4vw}
+.crave h2{font-family:Anton;font-size:min(14vw,190px);line-height:.92;text-align:center;color:#fff;position:relative;z-index:1;direction:ltr;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.crave h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent)}
+.crave .spin{position:absolute;width:min(78vw,480px);aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:0;box-shadow:0 50px 120px rgba(0,0,0,.7)}
+.crave .spin img{width:100%;height:100%;object-fit:cover}
+.crave .sub{position:absolute;bottom:80px;inset-inline:0;text-align:center;z-index:3;font-size:20px;font-weight:700;padding:0 20px}
+.crave .sub b{color:var(--accent)}
+
+/* story blocks */
+.story{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.story .pic{position:relative;overflow:hidden}
+.story .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform .2s linear}
+.story .txt{padding:10vh 6vw;display:flex;flex-direction:column;justify-content:center}
+.story .txt .en{font-size:clamp(46px,6vw,96px);line-height:.9;margin-bottom:24px}
+.story .txt p{font-size:18px;line-height:1.9;opacity:.9;max-width:460px}
+.story .txt ul{list-style:none;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.story .txt li{border:2px solid currentColor;border-radius:40px;padding:6px 16px;font-weight:700;font-size:14px}
+.s1{background:#f1e6d2;color:#2b1a0e}
+.s2{background:#1f5134;color:#f4f1e6}
+.s2 .pic{order:2}
+
+/* menu */
+.menu{background:#f7f3ea;color:#151515;padding:110px 4vw 90px}
+.menu .head{text-align:center;margin-bottom:34px}
+.menu .head .en{font-size:clamp(40px,6vw,86px);line-height:.95}
+.menu .head p{font-size:18px;margin-top:10px;color:#555}
+.moods{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px}
+.moods button{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #151515;border-radius:40px;padding:9px 18px;font-weight:800;font-size:15px;transition:.2s}
+.moods button .en{font-size:13px;opacity:.55}
+.moods button.on{background:#151515;color:#fff}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:38px}
+.tabs button{background:transparent;font-weight:800;font-size:16px;padding:8px 14px;border-bottom:3px solid transparent;color:#777}
+.tabs button.on{color:#151515;border-color:#d62828}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;max-width:1300px;margin:0 auto}
+.card{background:#fff;border-radius:26px;padding:16px;position:relative;transition:transform .3s,box-shadow .3s;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(20px)}}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(0,0,0,.1)}
+.card .im{aspect-ratio:1;border-radius:50%;overflow:hidden;margin:6px auto 14px;width:82%;box-shadow:0 14px 30px rgba(0,0,0,.18);transition:transform .7s}
+.card:hover .im{transform:rotate(-18deg) scale(1.04)}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .badge{position:absolute;top:16px;right:16px;background:#d62828;color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px}
+.card h3{font-size:19px;font-weight:900}
+.card .d{font-size:14px;color:#666;line-height:1.6;min-height:44px;margin:4px 0 12px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card .p{font-family:Anton;font-size:26px}
+.card .p small{font-family:Cairo;font-size:13px;font-weight:700}
+.card .plus{background:#151515;color:#fff;border-radius:40px;padding:9px 16px;font-weight:800;font-size:14px}
+.card .plus:hover{background:#d62828}
+.empty{text-align:center;color:#777;padding:40px;grid-column:1/-1}
+
+/* how */
+.how{background:#d62828;padding:100px 4vw;text-align:center}
+.how .en{font-size:clamp(40px,6vw,86px);line-height:.95}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1200px;margin:46px auto 0}
+.step{background:rgba(0,0,0,.18);border-radius:24px;padding:28px 20px}
+.step b{font-family:Anton;font-size:44px;color:var(--accent);display:block}
+.step h4{font-size:19px;margin:6px 0}
+.step p{opacity:.85;font-size:14px;line-height:1.7}
+
+/* footer */
+footer{background:#0b0b0b;padding:70px 4vw 40px;text-align:center}
+footer .en{font-size:clamp(60px,14vw,200px);line-height:.85;color:#1d1d1d}
+footer p{opacity:.7;margin-top:14px;line-height:1.9}
+
+/* drawer */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(430px,100%);background:#fff;color:#151515;z-index:90;transform:translateX(-105%);transition:transform .4s cubic-bezier(.7,0,.3,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #eee}
+.drawer .top h3{font-size:22px;font-weight:900}
+.x{background:#f1f1f1;width:38px;height:38px;border-radius:50%;font-size:18px}
+.items{flex:1;overflow:auto;padding:12px 20px}
+.it{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed #eee}
+.it img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.it .n{flex:1;font-weight:800;font-size:15px}
+.it .n small{display:block;color:#888;font-weight:600}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;background:#f1f1f1;font-weight:900}
+.foot{padding:18px 20px;border-top:1px solid #eee}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin-bottom:12px}
+.foot form{display:grid;gap:9px}
+.foot input,.foot select{font-family:inherit;font-size:15px;padding:11px 14px;border:1.5px solid #ddd;border-radius:12px;width:100%}
+.foot .err{color:#d62828;font-size:13px;min-height:16px}
+.go{background:#d62828;color:#fff;font-weight:900;font-size:17px;padding:14px;border-radius:14px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,120px);background:#151515;color:#fff;padding:13px 22px;border-radius:40px;font-weight:700;z-index:100;transition:transform .4s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{transform:translate(-50%,0)}
+
+@media (max-width:860px){
+ nav{display:none}
+ .plate{width:min(74vw,44vh);transform:translate(-50%,-62%)}
+ .floaty{width:19vw}.floaty.a{top:15%;right:6%}.floaty.b{bottom:auto;top:44%;left:5%;width:15vw}
+ .slideinfo{bottom:96px;right:5vw;left:5vw;max-width:none;text-align:center}
+ .slideinfo p{display:none}
+ .priceRow{justify-content:center}
+ .ctrl{bottom:24px;left:50%;transform:translateX(-50%);flex-direction:row;align-items:center}
+ .arrows button{width:44px;height:44px}
+ .tagline,.scrollhint{display:none}
+ .story{grid-template-columns:1fr}.story .pic{height:55vh}.s2 .pic{order:0}
+ .steps{grid-template-columns:1fr 1fr}
+ .marquee div{font-size:24px}
+ .crave{min-height:90vh}
+}
+@media (max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card{padding:10px;border-radius:18px}.card h3{font-size:15px}.card .d{display:none}.card .p{font-size:20px}.card .plus{padding:7px 12px;font-size:13px;width:100%}.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="topbar">
+<div class="demo">نموذج تجريبي (ديمو) — الأسماء والأثمنة للعرض فقط</div>
+<header id="hdr">
+  <a class="logo" href="#top"><span class="en">BNINA</span><small>بنينة</small></a>
+  <nav><a href="#top">الرئيسية</a><a href="#crave">القصة</a><a href="#menu">المنيو</a><a href="#how">كيفاش نطلب</a></nav>
+  <button class="cartbtn" id="openCart">🛒 السلة <b id="count">0</b></button>
+</header>
+</div>
+
+<section class="hero in" id="top">
+  <div class="tagline en">HOT · FRESH · FAST</div>
+  <div class="giant"><span id="giant">PIZZA</span></div>
+  <div class="plate">
+    <svg class="ring" viewBox="0 0 300 300"><defs><path id="c" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0"/></defs><text><textPath href="#c">BNINA · MADE FRESH DAILY · BNINA · HOT & CRISPY · </textPath></text></svg>
+    <div class="disc"><img id="heroImg" src="img/f17.jpg" alt=""></div>
+  </div>
+  <div class="floaty a"><img id="fa" src="img/f24.jpg" alt=""></div>
+  <div class="floaty b"><img id="fb" src="img/f1.jpg" alt=""></div>
+  <div class="slideinfo">
+    <div class="num en"><span id="num">01</span> <i>/ 06</i></div>
+    <h1 id="title">بيتزا مارغريتا</h1>
+    <p id="desc">عجينة مخمّرة 48 ساعة، صلصة طماطم طرية، موتزاريلا وحبق. مطيّبة فالفران ديال الحطب.</p>
+    <div class="priceRow"><div class="price en"><span id="price">55</span> <small>درهم</small></div><button class="add" id="heroAdd">زيد للسلة +</button></div>
+  </div>
+  <div class="ctrl">
+    <div class="arrows"><button id="next" aria-label="التالي">→</button><button id="prev" aria-label="السابق">←</button></div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="scrollhint">SCROLL ↓</div>
+</section>
+
+<div class="marquee"><div id="mq"></div></div>
+
+<section class="crave" id="crave">
+  <h2>THIS IS WHAT<br><em>CRAVINGS</em><br>LOOK LIKE</h2>
+  <div class="spin" id="spin"><img src="img/f24.jpg" alt=""></div>
+  <div class="sub">هادشي اللي كيتشهّاه قلبك… <b>كيوصلك سخون حتى لباب الدار</b></div>
+</section>
+
+<section class="story s1">
+  <div class="pic"><img class="par" src="img/f13.jpg" alt=""></div>
+  <div class="txt">
+    <div class="en">FLOUR &amp; DOUGH</div>
+    <p>العجينة ديالنا كتوجد كل صباح: دقيق مزيان، ماء، ملحة وخميرة… وكنخليوها ترتاح باش تطلع خفيفة ومقرمشة. نفس العناية فالخبز ديال البرغر والطورتيا ديال الطاكوس.</p>
+    <ul><li>عجين كل نهار</li><li>خبز طري</li><li>طورتيا دار</li></ul>
+  </div>
+</section>
+
+<section class="story s2">
+  <div class="pic"><img class="par" src="img/f0.jpg" alt=""></div>
+  <div class="txt">
+    <div class="en">HAND-PICKED TOPPINGS</div>
+    <p>الخضرة كنجيبوها من السوق كل صباح، اللحم مفروم عندنا، والحوت ديال السوشي كيوصل طري. ماكاين لا مجمّد لا مخبّي.</p>
+    <ul><li>خضرة طرية</li><li>لحم حلال</li><li>حوت طري</li><li>فروماج حقيقي</li></ul>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="head">
+    <div class="en">WHAT ARE YOU CRAVING TODAY?</div>
+    <p>شنو بغيتي تاكل اليوم؟ ختار المود ولا النوع</p>
+  </div>
+  <div class="moods" id="moods"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="how" id="how">
+  <div class="en">ORDER IN 4 STEPS</div>
+  <div class="steps">
+    <div class="step"><b class="en">01</b><h4>ختار الماكلة</h4><p>زيد اللي بغيتي للسلة من المنيو.</p></div>
+    <div class="step"><b class="en">02</b><h4>عمّر المعلومات</h4><p>السمية، التيليفون والعنوان. ماكاين حتى حساب.</p></div>
+    <div class="step"><b class="en">03</b><h4>كنعيطو ليك</h4><p>كنأكدو معاك الطلب فالتيليفون.</p></div>
+    <div class="step"><b class="en">04</b><h4>خلّص فاش توصلك</h4><p>كاش عند التوصيل، ولا جي خودها من المحل.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="en">BNINA</div>
+  <p>بيتزا · برغر · طاكوس · سوشي · كريسبي · حلويات<br>مفتوحين كل نهار من 12:00 حتى 01:00</p>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <div class="top"><h3>السلة ديالك</h3><button class="x" id="closeCart">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <div class="tot"><span>المجموع</span><span id="total">0 درهم</span></div>
+    <form id="form" novalidate>
+      <input id="name" placeholder="السمية الكاملة" autocomplete="name">
+      <input id="phone" placeholder="رقم الهاتف (06xxxxxxxx)" inputmode="tel" autocomplete="tel">
+      <select id="mode"><option value="delivery">توصيل للدار</option><option value="pickup">غادي نجي نخودها</option></select>
+      <input id="addr" placeholder="العنوان / الحي">
+      <div class="err" id="err"></div>
+      <button class="go" type="submit">أكّد الطلب — الخلاص عند التوصيل</button>
+    </form>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const slides=[
+ {w:'PIZZA',bg:'#d62828',ink:'#fff',img:'f17',fa:'f24',fb:'f1',t:'بيتزا مارغريتا',d:'عجينة مخمّرة 48 ساعة، صلصة طماطم طرية، موتزاريلا وحبق. مطيّبة فالفران ديال الحطب.',id:'p1'},
+ {w:'BURGER',bg:'#151515',ink:'#fff',img:'f20',fa:'f8',fb:'f31',t:'برغر كلاسيك سماش',d:'لحم بقري مفروم عندنا، شيدر ذايب، خس، طماطم وصوص الدار فخبز بريوش.',id:'b1'},
+ {w:'TACOS',bg:'#f4a300',ink:'#1a1200',img:'f22',fa:'f12',fb:'f27',t:'طاكوس باللحم',d:'طورتيا طرية، لحم متبّل ومشوي، بصلة، قزبور وليمونة خضرا.',id:'t1'},
+ {w:'SUSHI',bg:'#0f3d3e',ink:'#fff',img:'f28',fa:'f18',fb:'f26',t:'نيغيري مشكل',d:'روز مخلّل، سلمون وتونة طريين، مقطّعين بيد الشيف.',id:'u3'},
+ {w:'CRISPY',bg:'#ecdcc0',ink:'#2b1a0e',img:'f30',fa:'f10',fb:'f16',t:'دجاج كريسبي',d:'دجاج متبّل ليلة كاملة، مقلي حتى كيولي ذهبي ومقرمش.',id:'c1'},
+ {w:'SWEET',bg:'#f3b6c8',ink:'#3a0f1c',img:'f11',fa:'f4',fb:'f11',t:'سانداي شوكولا',d:'كريمة، شوكولا ذايبة، بسكوي مقرمش… باش تسالي الماكلة بحلاوة.',id:'s1'}
+];
+const menu=[
+ {id:'p1',c:'pizza',n:'بيتزا مارغريتا',d:'طماطم، موتزاريلا، حبق',p:55,img:'f17',m:['classic','cheesy'],b:'الأكثر طلباً'},
+ {id:'p2',c:'pizza',n:'بيتزا بيبيروني',d:'بيبيروني، موتزاريلا، زيتون',p:75,img:'f24',m:['classic','smoky']},
+ {id:'p3',c:'pizza',n:'بيتزا خضرا',d:'فلفلة، بصلة، زيتون، فطر',p:65,img:'f13',m:['fresh']},
+ {id:'p4',c:'pizza',n:'بيتزا طماطم وحبق',d:'طماطم كرزية، حبق طري، زيت زيتون',p:60,img:'f19',m:['fresh','classic']},
+ {id:'p5',c:'pizza',n:'بيتزا إنفيرنو',d:'فلفل حار، صوصيص حار، شيدر',p:70,img:'f1',m:['spicy','cheesy']},
+ {id:'b1',c:'burger',n:'برغر كلاسيك سماش',d:'لحم بقري، شيدر، صوص الدار',p:50,img:'f15',m:['classic','cheesy'],b:'جديد'},
+ {id:'b2',c:'burger',n:'دوبل سماش',d:'جوج طرف لحم، جوج شيدر، بصلة',p:79,img:'f8',m:['cheesy','luxe']},
+ {id:'b3',c:'burger',n:'برغر الصوص الخاص',d:'لحم، خس، طماطم، صوص سري',p:65,img:'f14',m:['classic']},
+ {id:'b4',c:'burger',n:'تشيكن برغر كريسبي',d:'دجاج مقرمش، كولسلو، صوص حار',p:55,img:'f25',m:['spicy']},
+ {id:'b5',c:'burger',n:'برغر BBQ مدخّن',d:'لحم، صوص باربكيو، بصلة مكرملة',p:69,img:'f5',m:['smoky']},
+ {id:'b6',c:'burger',n:'منيو برغر + فريت',d:'برغر كلاسيك مع فريت',p:75,img:'f21',m:['classic']},
+ {id:'t1',c:'tacos',n:'طاكوس باللحم',d:'لحم مشوي، بصلة، قزبور',p:45,img:'f22',m:['classic','smoky']},
+ {id:'t2',c:'tacos',n:'طاكوس دجاج حار',d:'دجاج، فلفل حار، صالصا',p:40,img:'f12',m:['spicy']},
+ {id:'t3',c:'tacos',n:'طاكوس مكسيكي',d:'لحم مفتول، أناناس، ليمون',p:49,img:'f27',m:['spicy','fresh']},
+ {id:'t4',c:'tacos',n:'طاكوس خضرا',d:'خضرة مشوية، أفوكا، صالصا',p:38,img:'f6',m:['fresh']},
+ {id:'u1',c:'sushi',n:'كاليفورنيا رول (8 قطع)',d:'سلمون، أفوكا، خيار',p:65,img:'f18',m:['fresh','classic']},
+ {id:'u2',c:'sushi',n:'بوط سوشي (24 قطعة)',d:'تشكيلة ماكي وأورامكي',p:189,img:'f7',m:['luxe'],b:'لجوج ولا كثر'},
+ {id:'u3',c:'sushi',n:'نيغيري مشكل',d:'سلمون وتونة على روز',p:79,img:'f28',m:['fresh','luxe']},
+ {id:'u4',c:'sushi',n:'بلاطو سوشي (32 قطعة)',d:'ماكي، نيغيري، رولز',p:249,img:'f26',m:['luxe']},
+ {id:'c1',c:'crispy',n:'دجاج كريسبي (4 قطع)',d:'متبّل ليلة كاملة',p:59,img:'f30',m:['classic','spicy']},
+ {id:'c2',c:'crispy',n:'تندرز الدجاج',d:'6 قطع مع صوص',p:49,img:'f10',m:['classic']},
+ {id:'c3',c:'crispy',n:'فريت',d:'بطاطا مقلية ذهبية',p:18,img:'f31',m:['classic']},
+ {id:'c4',c:'crispy',n:'فريت بالبارميزان',d:'بارميزان، معدنوس، ثوم',p:28,img:'f16',m:['cheesy']},
+ {id:'k1',c:'more',n:'شاورما بلاطو',d:'دجاج، بطاطا، صوص الثوم',p:60,img:'f2',m:['classic','smoky']},
+ {id:'k2',c:'more',n:'ستيك فريت',d:'ستيك بقري مشوي مع فريت',p:120,img:'f23',m:['luxe','smoky']},
+ {id:'k3',c:'more',n:'پاسطا أرابياطا',d:'صلصة طماطم حارة، بارميزان',p:55,img:'f29',m:['spicy']},
+ {id:'k4',c:'more',n:'بلاطو مشوي',d:'لحم مشوي، خضرة، صوصات',p:85,img:'f9',m:['smoky','luxe']},
+ {id:'k5',c:'more',n:'رافيولي آسيوي',d:'8 قطع على البخار',p:55,img:'f3',m:['fresh']},
+ {id:'k6',c:'more',n:'بوول صحي',d:'أفوكا، حمص، خضرة طرية',p:52,img:'f0',m:['fresh']},
+ {id:'s1',c:'sweet',n:'سانداي شوكولا',d:'كريمة، شوكولا، بسكوي',p:35,img:'f11',m:['luxe']},
+ {id:'s2',c:'sweet',n:'كوكتيل فواكه (بلا كحول)',d:'فواكه طرية، ليمون، نعناع',p:28,img:'f4',m:['fresh']}
+];
+const cats=[['all','كلشي'],['pizza','بيتزا'],['burger','برغر'],['tacos','طاكوس'],['sushi','سوشي'],['crispy','كريسبي وفريت'],['more','أطباق أخرى'],['sweet','حلو ومشروبات']];
+const moods=[['classic','كلاسيك','CLASSIC'],['spicy','حار','SPICY'],['cheesy','بالفروماج','CHEESY'],['fresh','طري','FRESH'],['smoky','مدخّن','SMOKY'],['luxe','فاخر','LUXURIOUS']];
+const $=s=>document.querySelector(s);
+const byId=Object.fromEntries(menu.map(x=>[x.id,x]));
+
+/* slider */
+const hero=$('.hero');let cur=0,busy=false,timer;
+$('#dots').innerHTML=slides.map((_,i)=>`<button aria-label="${i+1}"></button>`).join('');
+const dots=[...$('#dots').children];
+slides.forEach(s=>{const im=new Image();im.src='img/'+s.img+'.jpg'});
+function paint(i){const s=slides[i],it=byId[s.id];
+ hero.style.backgroundColor=s.bg;hero.style.color=s.ink;document.documentElement.style.setProperty('--bg',s.bg);document.documentElement.style.setProperty('--ink',s.ink);
+ $('#giant').textContent=s.w;$('#heroImg').src='img/'+s.img+'.jpg';$('#fa').src='img/'+s.fa+'.jpg';$('#fb').src='img/'+s.fb+'.jpg';
+ $('#num').textContent=String(i+1).padStart(2,'0');$('#title').textContent=s.t;$('#desc').textContent=s.d;$('#price').textContent=it.p;
+ dots.forEach((d,k)=>d.classList.toggle('on',k===i));}
+function go(i){if(busy||i===cur)return;busy=true;hero.classList.remove('in');hero.classList.add('out');
+ setTimeout(()=>{cur=(i+slides.length)%slides.length;paint(cur);hero.classList.remove('out');void hero.offsetWidth;hero.classList.add('in');setTimeout(()=>busy=false,700)},650);restart();}
+function restart(){clearInterval(timer);timer=setInterval(()=>go(cur+1),5500)}
+$('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
+dots.forEach((d,k)=>d.onclick=()=>go(k));
+$('#heroAdd').onclick=()=>add(slides[cur].id);
+let tx=null;hero.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+hero.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx>0?1:-1));tx=null});
+paint(0);restart();
+
+$('#mq').innerHTML=('<span>PIZZA ★</span><span>BURGER ★</span><span>TACOS ★</span><span>SUSHI ★</span><span>CRISPY ★</span><span>SWEET ★</span>').repeat(4);
+
+/* scroll effects */
+const hdr=$('#hdr'),spin=$('#spin'),crave=$('#crave'),pars=[...document.querySelectorAll('.par')];
+function onScroll(){const y=scrollY;hdr.classList.toggle('solid',y>60);
+ const r=crave.getBoundingClientRect(),p=1-(r.top+r.height)/(innerHeight+r.height);
+ spin.style.transform=`rotate(${p*320}deg) scale(${.7+Math.sin(Math.min(Math.max(p,0),1)*Math.PI)*.3})`;
+ pars.forEach(im=>{const b=im.parentElement.getBoundingClientRect();const q=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform=`scale(1.15) translateY(${q*-50}px)`});}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* menu */
+let cat='all',mood=null;
+$('#tabs').innerHTML=cats.map(([k,v])=>`<button data-k="${k}" class="${k==='all'?'on':''}">${v}</button>`).join('');
+$('#moods').innerHTML=moods.map(([k,v,e])=>`<button data-k="${k}">${v}<span class="en">${e}</span></button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;[...$('#tabs').children].forEach(x=>x.classList.toggle('on',x===b));render()};
+$('#moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;mood=mood===b.dataset.k?null:b.dataset.k;[...$('#moods').children].forEach(x=>x.classList.toggle('on',x.dataset.k===mood));render()};
+function render(){const list=menu.filter(x=>(cat==='all'||x.c===cat)&&(!mood||x.m.includes(mood)));
+ $('#grid').innerHTML=list.length?list.map((x,i)=>`<div class="card" style="animation-delay:${i*40}ms">${x.b?`<span class="badge">${x.b}</span>`:''}<div class="im"><img loading="lazy" src="img/${x.img}.jpg" alt="${x.n}"></div><h3>${x.n}</h3><div class="d">${x.d}</div><div class="row"><div class="p en">${x.p} <small>درهم</small></div><button class="plus" data-id="${x.id}">زيد +</button></div></div>`).join(''):'<div class="empty">ماكاين حتى طبق بهاد الاختيار، جرّب مود آخر.</div>';}
+$('#grid').onclick=e=>{const b=e.target.closest('.plus');if(b)add(b.dataset.id)};
+render();
+
+/* cart */
+let cart={};try{cart=JSON.parse(localStorage.getItem('bnina_cart')||'{}')||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem('bnina_cart',JSON.stringify(cart))}catch(e){}}
+function add(id){cart[id]=(cart[id]||0)+1;save();draw();toast('تزاد '+byId[id].n+' للسلة ✓')}
+function draw(){const ids=Object.keys(cart).filter(k=>byId[k]&&cart[k]>0);let n=0,t=0;
+ $('#items').innerHTML=ids.length?ids.map(k=>{const x=byId[k];n+=cart[k];t+=cart[k]*x.p;return `<div class="it"><img src="img/${x.img}.jpg" alt=""><div class="n">${x.n}<small>${x.p} درهم</small></div><div class="qty"><button data-a="+" data-id="${k}">+</button><b>${cart[k]}</b><button data-a="-" data-id="${k}">−</button></div></div>`}).join(''):'<p style="text-align:center;color:#888;padding:40px 0">السلة خاوية… سير للمنيو 🍕</p>';
+ $('#count').textContent=n;$('#total').textContent=t+' درهم';}
+$('#items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.id;cart[k]+=b.dataset.a==='+'?1:-1;if(cart[k]<=0)delete cart[k];save();draw()};
+const openC=()=>{$('#drawer').classList.add('on');$('#shade').classList.add('on')},closeC=()=>{$('#drawer').classList.remove('on');$('#shade').classList.remove('on')};
+$('#openCart').onclick=openC;$('#closeCart').onclick=closeC;$('#shade').onclick=closeC;
+$('#mode').onchange=e=>{$('#addr').style.display=e.target.value==='pickup'?'none':''};
+$('#form').onsubmit=e=>{e.preventDefault();const err=$('#err');
+ if(!Object.keys(cart).length){err.textContent='السلة خاوية';return}
+ if($('#name').value.trim().length<3){err.textContent='كتب السمية ديالك';return}
+ if(!/^0[5-7]\d{8}$/.test($('#phone').value.replace(/\s/g,''))){err.textContent='رقم الهاتف خاصو يكون بحال 06xxxxxxxx';return}
+ if($('#mode').value==='delivery'&&$('#addr').value.trim().length<4){err.textContent='كتب العنوان باش نوصلو ليك';return}
+ err.textContent='';cart={};save();draw();e.target.reset();$('#addr').style.display='';closeC();toast('شكراً! توصلنا بالطلب، غادي نعيطو ليك دابا باش نأكدو 📞');};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+draw();
+</script>
+</body>
+</html>
