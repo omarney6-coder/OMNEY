@@ -24,7 +24,7 @@ section{scroll-margin-top:90px}
 #intro .beam{position:absolute;top:-20%;left:50%;width:46vmin;height:140%;transform:translateX(-50%) rotate(0deg);background:linear-gradient(180deg,rgba(241,217,160,.0),rgba(241,217,160,.16) 40%,rgba(241,217,160,0));filter:blur(18px);opacity:0;animation:beam 3.4s ease-out .2s forwards}
 #intro .bottle{position:relative;height:46vmin;opacity:0;transform:translateY(12vmin) scale(.9);filter:drop-shadow(0 0 40px rgba(212,175,106,.35));animation:rise 2s cubic-bezier(.2,.9,.2,1) .5s forwards}
 #intro .center{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
-#intro .logo{font-family:Cinzel,serif;font-size:min(13vmin,110px);color:var(--gold2);letter-spacing:.5em;margin-right:-.5em;margin-top:3vmin;text-shadow:0 0 30px rgba(212,175,106,.5)}
+#intro .logo{direction:ltr;font-family:Cinzel,serif;font-size:min(13vmin,110px);color:var(--gold2);letter-spacing:.5em;margin-right:-.5em;margin-top:3vmin;text-shadow:0 0 30px rgba(212,175,106,.5)}
 #intro .logo span{display:inline-block;opacity:0;transform:translateY(20px);filter:blur(10px);animation:letter .9s ease-out forwards}
 #intro .tag{color:var(--mute);font-size:min(4vmin,20px);letter-spacing:.3em;opacity:0;animation:fade 1s ease 2.4s forwards}
 #intro .sweep{position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,240,200,.25) 50%,transparent 60%);transform:translateX(-100%);animation:sweep 1.4s ease-in-out 1.9s forwards;pointer-events:none}
@@ -115,7 +115,7 @@ h2{font-size:clamp(28px,4vw,46px);font-weight:900;text-align:center;line-height:
 .card .tile{position:relative;height:260px;display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:18px 10px 14px;background:radial-gradient(circle at 50% 60%,var(--c,#3a1d5c) 0%,transparent 70%)}
 .card .tile .main{height:200px;width:auto;max-width:62%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6));transition:transform .4s}
 .card:hover .tile .main{transform:scale(1.05) rotate(-2deg)}
-.card .tile svg{height:128px;width:auto;flex:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5));transition:transform .4s}
+.card .tile svg{height:150px;width:auto;flex:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5));transition:transform .4s}
 .card:hover .tile svg{transform:translateY(-6px) rotate(4deg)}
 .card .badge{position:absolute;top:14px;right:14px;background:var(--gold);color:#140e05;font-size:12px;font-weight:800;border-radius:99px;padding:3px 12px}
 .card .gen{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;color:var(--gold2);border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:rgba(0,0,0,.3)}
@@ -196,7 +196,7 @@ footer .serif{color:var(--gold2);font-size:28px;display:block;margin-bottom:8px}
  .coffret{padding:28px}
  .coffret h2,.coffret .sub{text-align:center}
  .coffret .cta{text-align:center}
- .card .tile{height:210px}.card .tile .main{height:160px}.card .tile svg{height:100px}
+ .card .tile{height:210px}.card .tile .main{height:160px}.card .tile svg{height:115px}
  .grid{gap:12px}
  .card .body{padding:12px}
  .card h3{font-size:16px}
@@ -236,7 +236,7 @@ footer .serif{color:var(--gold2);font-size:28px;display:block;margin-bottom:8px}
  <div class="wrap">
   <div class="reveal">
    <h1>جرب البارفان <em>الأوريجينال</em><br>بـ 10 مل قبل ما تشري القرعة</h1>
-   <p>Dior وChanel وCreed وTom Ford… ديكانط من القرعة الأصلية نيشان، فقرعة زجاج ديال 10 مل. ولا خود القرعة كاملة.</p>
+   <p>ديور، شانيل، كريد، توم فورد… ديكانط من القرعة الأصلية نيشان، فقرعة زجاج ديال 10 مل. ولا خود القرعة كاملة.</p>
    <a class="btn" href="#shop">اكتشف البارفانات ←</a>
    <a class="btn ghost" href="#decant" style="margin-right:8px">شنو هو الديكانط؟</a>
    <div class="chips"><span>✓ 100% أوريجينال</span><span>✓ ديكانط 10 مل</span><span>✓ الدفع عند الاستلام</span><span>✓ توصيل 24–72 ساعة</span></div>
