@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سيتات جاهزة للبراندات المغربية — كتالوك</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#f6f1e7;--wa:#1fa855;--red:#d62828;--or:#ff4f1f;--gr:#0d3b30}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;font-weight:800;border-radius:999px;padding:14px 26px;font-size:17px;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(31,168,85,.35)}
+.wa:hover{transform:translateY(-2px)}
+.wa svg{width:22px;height:22px;fill:#fff}
+.ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid currentColor;border-radius:999px;padding:12px 24px;font-weight:800;font-size:16px}
+header{position:sticky;top:0;z-index:10;background:rgba(246,241,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.08)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:Anton,Cairo;font-size:24px;letter-spacing:1px}
+.logo b{color:var(--red)}
+header .wa{padding:9px 18px;font-size:15px;box-shadow:none}
+.hero{padding:70px 0 40px;text-align:center;position:relative}
+.hero h1{font-size:clamp(34px,6vw,68px);font-weight:900;line-height:1.15}
+.hero h1 span{background:linear-gradient(90deg,var(--red),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,2.2vw,21px);max-width:720px;margin:18px auto 30px;color:#444}
+.hero .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.chips span{background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h2{font-size:clamp(28px,4vw,44px);font-weight:900;text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:#555;margin-bottom:40px;font-size:18px}
+section{padding:60px 0;scroll-margin-top:70px}
+.tpl{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;border-radius:28px;padding:38px;margin-bottom:34px;color:#fff;overflow:hidden;position:relative}
+.tpl:nth-child(even){grid-template-columns:1fr 1.25fr}
+.tpl:nth-child(even) .shots{order:2}
+.tpl .big{position:absolute;font-family:Anton;font-size:clamp(120px,20vw,260px);opacity:.08;bottom:-40px;left:20px;line-height:1;pointer-events:none}
+.shots{position:relative;padding-bottom:30px}
+.shots .d{width:100%;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);display:block;border:6px solid #1b1b1b;background:#1b1b1b}
+.shots .m{position:absolute;width:26%;bottom:0;left:-10px;border-radius:18px;border:5px solid #1b1b1b;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.tpl:nth-child(even) .shots .m{left:auto;right:-10px}
+.info .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;margin-bottom:12px}
+.info h3{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.2}
+.info h3 small{font-family:Anton;font-weight:400;font-size:.6em;opacity:.7;margin-right:8px;letter-spacing:1px}
+.info p{opacity:.9;margin:10px 0 16px;font-size:17px}
+.info ul{list-style:none;margin-bottom:24px}
+.info li{padding:4px 0;font-weight:600}
+.info li:before{content:"✓";display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:rgba(255,255,255,.2);margin-left:10px;font-size:13px}
+.info .btns{display:flex;gap:12px;flex-wrap:wrap}
+.t-food{background:var(--red)}
+.t-sneak{background:var(--or)}
+.t-watch{background:var(--gr)}
+.t-watch .info .tag{color:#e2c27e}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.card .ic{font-size:34px;margin-bottom:8px}
+.card h4{font-size:20px;font-weight:800;margin-bottom:4px}
+.card p{color:#555;font-size:16px}
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:56px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:18px;right:26px;font-family:Anton;font-size:30px;color:var(--red)}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,330px));gap:28px;justify-content:center}
+.vids figure{background:#111;border-radius:22px;padding:10px;color:#fff;text-align:center}
+.vids video{width:100%;border-radius:14px;display:block;aspect-ratio:9/16;background:#000}
+.vids figcaption{padding:10px 0 4px;font-weight:700}
+details{background:#fff;border-radius:16px;padding:18px 22px;margin-bottom:12px;max-width:820px;margin-inline:auto}
+summary{font-weight:800;font-size:18px;cursor:pointer}
+details p{margin-top:10px;color:#444}
+.final{background:#111;color:#fff;border-radius:30px;text-align:center;padding:60px 26px;margin:20px 0 60px}
+.final h2{color:#fff}
+.final .num{font-family:Anton;font-size:clamp(34px,6vw,58px);letter-spacing:2px;direction:ltr;margin:10px 0 26px}
+footer{text-align:center;padding:0 0 40px;color:#777;font-size:14px}
+.float{position:fixed;bottom:18px;left:18px;z-index:20;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.float svg{width:32px;height:32px;fill:#fff}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:860px){
+ .tpl,.tpl:nth-child(even){grid-template-columns:1fr;padding:24px;gap:24px}
+ .tpl:nth-child(even) .shots{order:0}
+ .grid{grid-template-columns:1fr}
+ .vids{grid-template-columns:minmax(0,330px)}
+ header .wa span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<svg style="display:none"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol></svg>
+
+<header><div class="wrap">
+ <div class="logo" style="font-family:Cairo;font-weight:900">سيتات<b>.</b>جاهزة</div>
+ <a class="wa" data-wa="سلام، بغيت نعرف أكثر على السيتات الجاهزين" href="#"><svg><use href="#wa"/></svg><span>تواصل معانا</span></a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <h1>سيت ديال البراند ديالك<br><span>واجد فأيام، ماشي شهور</span></h1>
+ <p>ختار ديزاين من هادو، ونبدلو ليك فيه السمية واللوغو والسلعة والألوان ديالك. الزبون كيطلب من التيليفون، وكتوصلك الطلبية بالدفع عند الاستلام.</p>
+ <div class="btns">
+  <a class="wa" data-wa="سلام، بغيت سيت للبراند ديالي" href="#"><svg><use href="#wa"/></svg>بغيت سيت</a>
+  <a class="ghost" href="#templates">شوف الديزاينات ↓</a>
+ </div>
+ <div class="chips"><span>📱 مصاوب للتيليفون</span><span>💵 الدفع عند الاستلام</span><span>🛒 سلة وفورمولير طلب</span><span>💬 مربوط بالواتساب</span><span>🇲🇦 بالدارجة والعربية</span></div>
+ <p style="margin:22px 0 0;font-weight:800;font-size:18px">🔥 عرض الانطلاقة: السيت كامل بـ <span style="color:var(--red)">1990 درهم</span> بلاصة 2490، للخمسة اللولين</p>
+</div></div>
+
+<section id="templates"><div class="wrap">
+ <h2>الديزاينات الجاهزين</h2>
+ <div class="sub">كليكي على "شوف السيت خدام" وجربو بيدك، بحال إلا كنتي زبون</div>
+ <div class="tpls">
+
+  <article class="tpl t-food reveal">
+   <div class="big">FOOD</div>
+   <div class="shots"><img class="d" src="catalog/shots/bnina-d.jpg" alt="ديزاين بنينة على البيسي" loading="lazy"><img class="m" src="catalog/shots/bnina-m.jpg" alt="ديزاين بنينة فالتيليفون" loading="lazy"></div>
+   <div class="info">
+    <span class="tag">مطاعم · سناك · فاست فود</span>
+    <h3>بنينة<small>BNINA</small></h3>
+    <p>كل طبق عندو لونو وصفحتو، والماكلة كبيرة وكتتحرك. الزبون كيختار ويطلب فثواني.</p>
+    <ul><li>سلايدر فيه بيتزا وبرغر وطاكوس وسوشي وحلويات</li><li>منيو بالأقسام وبالمود (حار، كلاسيك…)</li><li>سلة وطلب بالدفع عند الاستلام</li></ul>
+    <div class="btns"><a class="wa" data-wa="سلام، عجبني ديزاين بنينة ديال المطاعم وبغيتو للمطعم ديالي" href="#"><svg><use href="#wa"/></svg>بغيت هاد السيت</a><a class="ghost" href="demo-food/index.html" target="_blank">شوف السيت خدام ↗</a></div>
+   </div>
+  </article>
+
+  <article class="tpl t-sneak reveal">
+   <div class="big">ZANKA</div>
+   <div class="shots"><img class="d" src="catalog/shots/zanka-d.jpg" alt="ديزاين زنقة على البيسي" loading="lazy"><img class="m" src="catalog/shots/zanka-m.jpg" alt="ديزاين زنقة فالتيليفون" loading="lazy"></div>
+   <div class="info">
+    <span class="tag">سبرديلات · حوايج · ستريتوير</span>
+    <h3>زنقة<small>ZANKA</small></h3>
+    <p>ستايل شبابي بألوان قوية، مصاوب لبراندات السبرديلات والحوايج.</p>
+    <ul><li>أقسام: ركض، كرة السلة، ساريت، نسائي</li><li>اختيار المقاس قبل الطلب</li><li>عروض وتخفيضات بارزين</li></ul>
+    <div class="btns"><a class="wa" data-wa="سلام، عجبني ديزاين زنقة ديال السبرديلات وبغيتو للبراند ديالي" href="#"><svg><use href="#wa"/></svg>بغيت هاد السيت</a><a class="ghost" href="demo-sneakers/index.html" target="_blank">شوف السيت خدام ↗</a></div>
+   </div>
+  </article>
+
+  <article class="tpl t-watch reveal">
+   <div class="big">WAQT</div>
+   <div class="shots"><img class="d" src="catalog/shots/waqt-d.jpg" alt="ديزاين وقت على البيسي" loading="lazy"><img class="m" src="catalog/shots/waqt-m.jpg" alt="ديزاين وقت فالتيليفون" loading="lazy"></div>
+   <div class="info">
+    <span class="tag">ساعات · إكسسوارات · هدايا</span>
+    <h3>وقت<small>WAQT</small></h3>
+    <p>ديزاين راقي بالأخضر والذهبي، كيبين السلعة غالية وكيعطي الثقة.</p>
+    <ul><li>رجالي، نسائي، كلاسيك، هدايا</li><li>ضمان وتوصيل باينين للزبون</li><li>مناسب للسلعة الغالية والبوتيكات</li></ul>
+    <div class="btns"><a class="wa" data-wa="سلام، عجبني ديزاين وقت ديال الساعات وبغيتو للبراند ديالي" href="#"><svg><use href="#wa"/></svg>بغيت هاد السيت</a><a class="ghost" href="demo-watches/index.html" target="_blank">شوف السيت خدام ↗</a></div>
+   </div>
+  </article>
+
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>شنو كيكون فالسيت ديالك</h2>
+ <div class="sub">كلشي واجد، ما خاصك تعرف والو فالتقنية</div>
+ <div class="grid">
+  <div class="card reveal"><div class="ic">🎨</div><h4>البراند ديالك</h4><p>السمية واللوغو والألوان والتصاور ديال السلعة ديالك.</p></div>
+  <div class="card reveal"><div class="ic">📱</div><h4>زوين فالتيليفون</h4><p>معظم الزبائن كيشريو من التيليفون، والسيت مصاوب ليهم.</p></div>
+  <div class="card reveal"><div class="ic">💵</div><h4>الدفع عند الاستلام</h4><p>فورمولير بسيط: الاسم، الرقم، المدينة. والطلبية كتوصلك.</p></div>
+  <div class="card reveal"><div class="ic">💬</div><h4>الواتساب</h4><p>الزبون يقدر يتواصل معاك ديريكت من السيت.</p></div>
+  <div class="card reveal"><div class="ic">⚡</div><h4>سريع</h4><p>كيتحل بالزربة حتى بالأنترنيت الضعيفة.</p></div>
+  <div class="card reveal"><div class="ic">🎬</div><h4>فيديو إشهار</h4><p>نقدرو نوجدو ليك فيديو قصير بالدارجة كيعرض السيت ديالك.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>كيفاش كتخدم</h2>
+ <div class="sub">ثلاث خطوات وصافي</div>
+ <div class="grid steps">
+  <div class="card reveal"><h4>ختار الديزاين</h4><p>شوف الديزاينات وجربهم، وقول لينا شنو عجبك.</p></div>
+  <div class="card reveal"><h4>صيفط لينا المعلومات</h4><p>اللوغو والسلعة والثمن والتصاور فالواتساب.</p></div>
+  <div class="card reveal"><h4>السيت ديالك واجد</h4><p>كنوجدوه ونوريوه ليك، ونبدلو اللي بغيتي حتى يعجبك.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>شوف الفيديو</h2>
+ <div class="sub">بحال هاد الفيديو نقدرو نوجدو للبراند ديالك</div>
+ <div class="vids">
+  <figure class="reveal"><video src="promo-video/promo-food.mp4" controls playsinline preload="metadata" poster="catalog/shots/bnina-m.jpg"></video><figcaption>سيت المطاعم</figcaption></figure>
+  <figure class="reveal"><video src="promo-video/promo-sites.mp4" controls playsinline preload="metadata" poster="catalog/shots/zanka-m.jpg"></video><figcaption>سيتات السبرديلات والساعات</figcaption></figure>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>أسئلة كيتسولو بزاف</h2>
+ <div class="sub"></div>
+ <details><summary>واش نقدر نبدل الألوان والسلعة؟</summary><p>إيه، كلشي كيتبدل: الألوان والسمية واللوغو والسلعة والثمن والنصوص.</p></details>
+ <details><summary>شحال كياخد الوقت؟</summary><p>حيت الديزاين واجد، كنخدمو غير على البراند ديالك، وهادشي كيقصر الوقت بزاف. صيفط لينا فالواتساب ونقولو ليك المدة بالضبط.</p></details>
+ <details open><summary>شحال الثمن؟</summary><p><b>2490 درهم</b> للسيت كامل. <b>عرض الانطلاقة: 1990 درهم</b> للخمسة اللولين.<br>العام اللول ديال الدومين والاستضافة داخل فالثمن، ومن العام الثاني 350 درهم فالعام.<br>فيديو إشهار بالدارجة للسيت ديالك: +300 درهم.</p></details>
+ <details><summary>ما عنديش ديزاين من هادو كيناسب النشاط ديالي؟</summary><p>ماشي مشكل، نقدرو نوجدو ديزاين جديد للنشاط ديالك بنفس الجودة.</p></details>
+</div></section>
+
+<div class="wrap"><div class="final reveal">
+ <h2>واجد تبدا؟</h2>
+ <p style="opacity:.8">صيفط لينا ميساج فالواتساب</p>
+ <div class="num">06 77 79 35 68</div>
+ <a class="wa" data-wa="سلام، بغيت سيت للبراند ديالي" href="#"><svg><use href="#wa"/></svg>صيفط ميساج دابا</a>
+</div></div>
+
+<footer>الديزاينات المعروضة نماذج تجريبية. الأسماء والتصاور والأثمنة فيهم غير للعرض.</footer>
+
+<a class="float" data-wa="سلام، بغيت نعرف أكثر على السيتات الجاهزين" href="#" aria-label="واتساب"><svg><use href="#wa"/></svg></a>
+
+<script>
+const PHONE='212677793568';
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
