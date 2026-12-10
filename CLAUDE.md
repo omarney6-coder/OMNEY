@@ -1,0 +1,20 @@
+# OMNEY
+
+Branded online-store websites for Moroccan brands. Reply to the user in Moroccan Darija (Arabic script).
+
+## Websites: always use the scrolltide-ai-studio skill
+
+For every website, landing page or demo built in this repo, use the `scrolltide-ai-studio` skill
+(`.claude/skills/scrolltide-ai-studio/`). The user asked for this on 2026-12-10.
+
+- Unless the user asks otherwise, deliver one self-contained `index.html` per site (the skill's
+  no-build-step path), like the existing demos: fast on phones and weak connections, Arabic/Darija RTL.
+- Keep the shop basics on every site: cash on delivery, WhatsApp, a simple order form.
+
+The skill's nine library builds (`library/*.md` except `INDEX.md`) are not committed, because
+their licence forbids redistribution and this repository is public. Before using the skill,
+restore them if they are missing:
+
+```bash
+git clone --depth 1 https://github.com/scrolltide/ai-studio-skill /tmp/ai-studio-skill && cp /tmp/ai-studio-skill/skills/scrolltide-ai-studio/library/*.md .claude/skills/scrolltide-ai-studio/library/
+```
