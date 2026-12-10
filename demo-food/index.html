@@ -34,19 +34,19 @@ nav a:hover{opacity:1;color:var(--accent)}
 .giant{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .giant span{font-family:Anton,sans-serif;font-size:min(31vw,420px);line-height:.8;color:currentColor;opacity:.13;white-space:nowrap;transition:transform .9s cubic-bezier(.7,0,.3,1),opacity .5s}
 .hero.out .giant span{transform:translateY(40%);opacity:0}
-.plate{position:absolute;top:50%;left:50%;width:min(52vh,46vw);aspect-ratio:1;transform:translate(-50%,-46%);z-index:2}
-.plate .disc{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.12);transition:transform 1s cubic-bezier(.7,0,.3,1),opacity .6s}
-.plate .disc img{width:100%;height:100%;object-fit:cover}
+.plate{position:absolute;top:50%;left:43%;width:min(72vh,50vw);aspect-ratio:1;transform:translate(-50%,-47%);z-index:2}
+.plate .disc{width:100%;height:100%;display:grid;place-items:center;transition:transform 1s cubic-bezier(.7,0,.3,1),opacity .6s}
+.plate .disc img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 45px rgba(0,0,0,.45))}
 .hero.out .plate .disc{transform:rotate(-140deg) scale(.4);opacity:0}
 .hero.in .plate .disc{animation:spinIn 1s cubic-bezier(.2,.8,.2,1)}
 @keyframes spinIn{from{transform:rotate(160deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
-.plate .ring{position:absolute;inset:-34px;animation:rot 22s linear infinite}
+.plate .ring{display:none;position:absolute;inset:-26px;animation:rot 22s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-.plate .ring text{font-family:Anton;font-size:13px;letter-spacing:5px;fill:currentColor;opacity:.7}
-.floaty{position:absolute;width:min(13vh,11vw);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:3;animation:bob 5s ease-in-out infinite;transition:opacity .5s,transform .8s}
-.floaty img{width:100%;height:100%;object-fit:cover}
-.floaty.a{top:20%;right:16%}
-.floaty.b{bottom:16%;left:15%;animation-delay:-2.5s;width:min(10vh,9vw)}
+.plate .ring text{font-family:Anton;font-size:9px;letter-spacing:6px;fill:currentColor;opacity:.55}
+.floaty{position:absolute;width:min(20vh,15vw);aspect-ratio:1;filter:drop-shadow(0 20px 22px rgba(0,0,0,.4));z-index:3;animation:bob 5s ease-in-out infinite;transition:opacity .5s,transform .8s}
+.floaty img{width:100%;height:100%;object-fit:contain}
+.floaty.a{top:14%;left:9%}
+.floaty.b{bottom:10%;right:40%;animation-delay:-2.5s;width:min(16vh,12vw)}
 .hero.out .floaty{opacity:0}
 @keyframes bob{50%{transform:translateY(-16px) rotate(8deg)}}
 .slideinfo{position:absolute;bottom:7vh;right:4vw;z-index:4;max-width:360px;transition:transform .7s,opacity .5s}
@@ -80,8 +80,8 @@ nav a:hover{opacity:1;color:var(--accent)}
 .crave{position:relative;min-height:120vh;background:#0f0f0f;display:grid;place-items:center;overflow:hidden;padding:120px 4vw}
 .crave h2{font-family:Anton;font-size:min(14vw,190px);line-height:.92;text-align:center;color:#fff;position:relative;z-index:1;direction:ltr;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .crave h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent)}
-.crave .spin{position:absolute;width:min(78vw,480px);aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:0;box-shadow:0 50px 120px rgba(0,0,0,.7)}
-.crave .spin img{width:100%;height:100%;object-fit:cover}
+.crave .spin{position:absolute;width:min(86vw,560px);aspect-ratio:1;z-index:0;filter:drop-shadow(0 50px 60px rgba(0,0,0,.7))}
+.crave .spin img{width:100%;height:100%;object-fit:contain}
 .crave .sub{position:absolute;bottom:80px;inset-inline:0;text-align:center;z-index:3;font-size:20px;font-weight:700;padding:0 20px}
 .crave .sub b{color:var(--accent)}
 
@@ -111,12 +111,14 @@ nav a:hover{opacity:1;color:var(--accent)}
 .tabs button{background:transparent;font-weight:800;font-size:16px;padding:8px 14px;border-bottom:3px solid transparent;color:#777}
 .tabs button.on{color:#151515;border-color:#d62828}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;max-width:1300px;margin:0 auto}
-.card{background:#fff;border-radius:26px;padding:16px;position:relative;transition:transform .3s,box-shadow .3s;animation:pop .5s both}
+.card{background:linear-gradient(#fff,#fff) padding-box;border-radius:26px;padding:16px;position:relative;transition:transform .3s,box-shadow .3s;animation:pop .5s both}
 @keyframes pop{from{opacity:0;transform:translateY(20px)}}
 .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(0,0,0,.1)}
-.card .im{aspect-ratio:1;border-radius:50%;overflow:hidden;margin:6px auto 14px;width:82%;box-shadow:0 14px 30px rgba(0,0,0,.18);transition:transform .7s}
+.card .im{aspect-ratio:1;border-radius:50%;overflow:hidden;margin:2px auto 14px;width:96%;box-shadow:0 14px 30px rgba(0,0,0,.18);transition:transform .7s}
+.card .im.cut{border-radius:0;overflow:visible;box-shadow:none;width:100%;display:grid;place-items:center}
+.card .im.cut img{object-fit:contain;transform:none;filter:drop-shadow(0 16px 16px rgba(0,0,0,.28))}
 .card:hover .im{transform:rotate(-18deg) scale(1.04)}
-.card .im img{width:100%;height:100%;object-fit:cover}
+.card .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
 .card .badge{position:absolute;top:16px;right:16px;background:#d62828;color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px}
 .card h3{font-size:19px;font-weight:900}
 .card .d{font-size:14px;color:#666;line-height:1.6;min-height:44px;margin:4px 0 12px}
@@ -167,8 +169,8 @@ footer p{opacity:.7;margin-top:14px;line-height:1.9}
 
 @media (max-width:860px){
  nav{display:none}
- .plate{width:min(74vw,44vh);transform:translate(-50%,-62%)}
- .floaty{width:19vw}.floaty.a{top:15%;right:6%}.floaty.b{bottom:auto;top:44%;left:5%;width:15vw}
+ .plate{left:50%;width:min(92vw,52vh);transform:translate(-50%,-60%)}
+ .floaty{width:26vw}.floaty.a{top:15%;left:auto;right:6%}.floaty.b{bottom:auto;top:46%;right:auto;left:2%;width:22vw}
  .slideinfo{bottom:96px;right:5vw;left:5vw;max-width:none;text-align:center}
  .slideinfo p{display:none}
  .priceRow{justify-content:center}
@@ -199,10 +201,10 @@ footer p{opacity:.7;margin-top:14px;line-height:1.9}
   <div class="giant"><span id="giant">PIZZA</span></div>
   <div class="plate">
     <svg class="ring" viewBox="0 0 300 300"><defs><path id="c" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0"/></defs><text><textPath href="#c">BNINA · MADE FRESH DAILY · BNINA · HOT & CRISPY · </textPath></text></svg>
-    <div class="disc"><img id="heroImg" src="img/f17.jpg" alt=""></div>
+    <div class="disc"><img id="heroImg" src="cut/f24.webp" alt=""></div>
   </div>
-  <div class="floaty a"><img id="fa" src="img/f24.jpg" alt=""></div>
-  <div class="floaty b"><img id="fb" src="img/f1.jpg" alt=""></div>
+  <div class="floaty a"><img id="fa" src="cut/f19.webp" alt=""></div>
+  <div class="floaty b"><img id="fb" src="cut/f13.webp" alt=""></div>
   <div class="slideinfo">
     <div class="num en"><span id="num">01</span> <i>/ 06</i></div>
     <h1 id="title">بيتزا مارغريتا</h1>
@@ -220,7 +222,7 @@ footer p{opacity:.7;margin-top:14px;line-height:1.9}
 
 <section class="crave" id="crave">
   <h2>THIS IS WHAT<br><em>CRAVINGS</em><br>LOOK LIKE</h2>
-  <div class="spin" id="spin"><img src="img/f24.jpg" alt=""></div>
+  <div class="spin" id="spin"><img src="cut/f24.webp" alt=""></div>
   <div class="sub">هادشي اللي كيتشهّاه قلبك… <b>كيوصلك سخون حتى لباب الدار</b></div>
 </section>
 
@@ -287,13 +289,15 @@ footer p{opacity:.7;margin-top:14px;line-height:1.9}
 
 <script>
 const slides=[
- {w:'PIZZA',bg:'#d62828',ink:'#fff',img:'f17',fa:'f24',fb:'f1',t:'بيتزا مارغريتا',d:'عجينة مخمّرة 48 ساعة، صلصة طماطم طرية، موتزاريلا وحبق. مطيّبة فالفران ديال الحطب.',id:'p1'},
+ {w:'PIZZA',bg:'#d62828',ink:'#fff',img:'f24',fa:'f19',fb:'f13',t:'بيتزا بيبيروني',d:'عجينة مخمّرة 48 ساعة، صلصة طماطم، موتزاريلا ذايبة وبيبيروني. مطيّبة فالفران ديال الحطب.',id:'p2'},
  {w:'BURGER',bg:'#151515',ink:'#fff',img:'f20',fa:'f8',fb:'f31',t:'برغر كلاسيك سماش',d:'لحم بقري مفروم عندنا، شيدر ذايب، خس، طماطم وصوص الدار فخبز بريوش.',id:'b1'},
- {w:'TACOS',bg:'#f4a300',ink:'#1a1200',img:'f22',fa:'f12',fb:'f27',t:'طاكوس باللحم',d:'طورتيا طرية، لحم متبّل ومشوي، بصلة، قزبور وليمونة خضرا.',id:'t1'},
- {w:'SUSHI',bg:'#0f3d3e',ink:'#fff',img:'f28',fa:'f18',fb:'f26',t:'نيغيري مشكل',d:'روز مخلّل، سلمون وتونة طريين، مقطّعين بيد الشيف.',id:'u3'},
- {w:'CRISPY',bg:'#ecdcc0',ink:'#2b1a0e',img:'f30',fa:'f10',fb:'f16',t:'دجاج كريسبي',d:'دجاج متبّل ليلة كاملة، مقلي حتى كيولي ذهبي ومقرمش.',id:'c1'},
- {w:'SWEET',bg:'#f3b6c8',ink:'#3a0f1c',img:'f11',fa:'f4',fb:'f11',t:'سانداي شوكولا',d:'كريمة، شوكولا ذايبة، بسكوي مقرمش… باش تسالي الماكلة بحلاوة.',id:'s1'}
+ {w:'TACOS',bg:'#f4a300',ink:'#1a1200',img:'f12',fa:'f6',fb:'f0',t:'طاكوس دجاج حار',d:'طورتيا طرية، دجاج متبّل، صالصا حارة، أفوكا وليمونة خضرا.',id:'t2'},
+ {w:'SUSHI',bg:'#0f3d3e',ink:'#fff',img:'f7',fa:'f28',fb:'f18',t:'بوط سوشي 24 قطعة',d:'ماكي وأورامكي بالسلمون والتونة، مقطّعين بيد الشيف. لجوج ولا كثر.',id:'u2'},
+ {w:'CRISPY',bg:'#ecdcc0',ink:'#2b1a0e',img:'f30',fa:'f31',fb:'f16',t:'دجاج كريسبي',d:'دجاج متبّل ليلة كاملة، مقلي حتى كيولي ذهبي ومقرمش.',id:'c1'},
+ {w:'SWEET',bg:'#f3b6c8',ink:'#3a0f1c',img:'f11',fa:'f4',fb:'f29',t:'سانداي شوكولا',d:'كريمة، شوكولا ذايبة، بسكوي مقرمش… باش تسالي الماكلة بحلاوة.',id:'s1'}
 ];
+const BAD=new Set(['f1','f9','f10','f17','f22','f26','f27']);
+const pic=f=>BAD.has(f)?'img/'+f+'.jpg':'cut/'+f+'.webp';
 const menu=[
  {id:'p1',c:'pizza',n:'بيتزا مارغريتا',d:'طماطم، موتزاريلا، حبق',p:55,img:'f17',m:['classic','cheesy'],b:'الأكثر طلباً'},
  {id:'p2',c:'pizza',n:'بيتزا بيبيروني',d:'بيبيروني، موتزاريلا، زيتون',p:75,img:'f24',m:['classic','smoky']},
@@ -336,10 +340,10 @@ const byId=Object.fromEntries(menu.map(x=>[x.id,x]));
 const hero=$('.hero');let cur=0,busy=false,timer;
 $('#dots').innerHTML=slides.map((_,i)=>`<button aria-label="${i+1}"></button>`).join('');
 const dots=[...$('#dots').children];
-slides.forEach(s=>{const im=new Image();im.src='img/'+s.img+'.jpg'});
+slides.forEach(s=>[s.img,s.fa,s.fb].forEach(f=>{const im=new Image();im.src='cut/'+f+'.webp'}));
 function paint(i){const s=slides[i],it=byId[s.id];
  hero.style.backgroundColor=s.bg;hero.style.color=s.ink;document.documentElement.style.setProperty('--bg',s.bg);document.documentElement.style.setProperty('--ink',s.ink);
- $('#giant').textContent=s.w;$('#heroImg').src='img/'+s.img+'.jpg';$('#fa').src='img/'+s.fa+'.jpg';$('#fb').src='img/'+s.fb+'.jpg';
+ $('#giant').textContent=s.w;$('#heroImg').src='cut/'+s.img+'.webp';$('#fa').src='cut/'+s.fa+'.webp';$('#fb').src='cut/'+s.fb+'.webp';
  $('#num').textContent=String(i+1).padStart(2,'0');$('#title').textContent=s.t;$('#desc').textContent=s.d;$('#price').textContent=it.p;
  dots.forEach((d,k)=>d.classList.toggle('on',k===i));}
 function go(i){if(busy||i===cur)return;busy=true;hero.classList.remove('in');hero.classList.add('out');
@@ -369,7 +373,7 @@ $('#moods').innerHTML=moods.map(([k,v,e])=>`<button data-k="${k}">${v}<span clas
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;[...$('#tabs').children].forEach(x=>x.classList.toggle('on',x===b));render()};
 $('#moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;mood=mood===b.dataset.k?null:b.dataset.k;[...$('#moods').children].forEach(x=>x.classList.toggle('on',x.dataset.k===mood));render()};
 function render(){const list=menu.filter(x=>(cat==='all'||x.c===cat)&&(!mood||x.m.includes(mood)));
- $('#grid').innerHTML=list.length?list.map((x,i)=>`<div class="card" style="animation-delay:${i*40}ms">${x.b?`<span class="badge">${x.b}</span>`:''}<div class="im"><img loading="lazy" src="img/${x.img}.jpg" alt="${x.n}"></div><h3>${x.n}</h3><div class="d">${x.d}</div><div class="row"><div class="p en">${x.p} <small>درهم</small></div><button class="plus" data-id="${x.id}">زيد +</button></div></div>`).join(''):'<div class="empty">ماكاين حتى طبق بهاد الاختيار، جرّب مود آخر.</div>';}
+ $('#grid').innerHTML=list.length?list.map((x,i)=>`<div class="card" style="animation-delay:${i*40}ms">${x.b?`<span class="badge">${x.b}</span>`:''}<div class="im${BAD.has(x.img)?'':' cut'}"><img loading="lazy" src="${pic(x.img)}" alt="${x.n}"></div><h3>${x.n}</h3><div class="d">${x.d}</div><div class="row"><div class="p en">${x.p} <small>درهم</small></div><button class="plus" data-id="${x.id}">زيد +</button></div></div>`).join(''):'<div class="empty">ماكاين حتى طبق بهاد الاختيار، جرّب مود آخر.</div>';}
 $('#grid').onclick=e=>{const b=e.target.closest('.plus');if(b)add(b.dataset.id)};
 render();
 
