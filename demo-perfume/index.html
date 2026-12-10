@@ -81,14 +81,11 @@ nav.links a{opacity:.75}nav.links a:hover{opacity:1;color:var(--gold)}
 .stage .bottle{height:88%;max-width:90%;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(40,30,15,.28));animation:bob 6s ease-in-out infinite}
 .stage .shadow{position:absolute;bottom:2%;width:46%;height:22px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.22),transparent 70%)}
 @keyframes bob{50%{transform:translateY(-14px)}}
-.stage .dwrap{position:absolute;bottom:6%;left:6%;width:15%;min-width:64px;animation:bob 5s 1s ease-in-out infinite}
-.stage .dwrap .dtag{position:absolute;top:-34px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#1d1812;font-weight:800;font-size:13px;padding:5px 12px;border-radius:20px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .floaty{position:absolute;border-radius:50%;pointer-events:none}
 .floaty.a{width:90px;height:90px;top:18%;right:8%;background:radial-gradient(circle at 30% 30%,#fff,color-mix(in srgb,var(--sink) 30%,#fff));opacity:.7;animation:bob 7s ease-in-out infinite}
 .floaty.b{width:40px;height:40px;bottom:20%;right:22%;background:var(--gold2);opacity:.6;animation:bob 5s 2s ease-in-out infinite}
 .floaty.c{width:14px;height:14px;top:30%;left:30%;background:var(--sink);opacity:.25;animation:bob 4s 1s ease-in-out infinite}
 .hero.out .stage .bottle{opacity:0;transform:translateY(40px) scale(.92) rotate(-4deg);transition:.55s}
-.hero.out .dwrap{opacity:0;transform:translateX(-30px);transition:.5s}
 .hero.out .slideinfo>*{opacity:0;transform:translateY(16px);transition:.45s}
 .hero.out .giant span{opacity:0;transform:scale(1.15)}
 .hero.in .stage .bottle{animation:spinIn .9s cubic-bezier(.2,.8,.2,1),bob 6s .9s ease-in-out infinite}
@@ -101,14 +98,6 @@ nav.links a{opacity:.75}nav.links a:hover{opacity:1;color:var(--gold)}
 .dots{display:flex;gap:8px}
 .dots button{width:9px;height:9px;border-radius:9px;background:#1d1812;opacity:.25;transition:.35s}
 .dots button.on{width:30px;opacity:.9}
-/* decant vial (real photo + label) */
-.dv{position:relative;container-type:inline-size;width:100%}
-.dv img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 16px rgba(30,20,10,.25))}
-.dv .liq{position:absolute;left:6%;right:6%;top:58%;bottom:1.5%;border-radius:4% 4% 18% 18%/3% 3% 8% 8%;background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 30%,transparent 70%,rgba(255,255,255,.25)),var(--lc);mix-blend-mode:multiply;opacity:.55}
-.dv .lab{position:absolute;left:7%;right:7%;top:66%;height:24%;background:#fffdf8;border-radius:5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 .8cqw var(--lc) inset,0 2px 4px rgba(0,0,0,.12);direction:ltr;padding:0 4cqw;overflow:hidden}
-.dv .lab b{font-family:Cinzel,serif;font-weight:900;font-size:12.5cqw;line-height:1;color:#1d1812;letter-spacing:.04em;white-space:nowrap}
-.dv .lab i{font-style:normal;font-size:8.5cqw;line-height:1.05;color:#5a4f44;margin-top:2cqw;font-family:Cairo,sans-serif;font-weight:700;max-height:2.2em;overflow:hidden}
-.dv .lab em{font-style:normal;font-size:8cqw;background:var(--lc);color:#fff;border-radius:3cqw;padding:0 3cqw;margin-top:2.5cqw;font-weight:800}
 /* marquee */
 .marquee{background:var(--ink);color:var(--bg);overflow:hidden;padding:16px 0;transition:.5s}
 .track{display:flex;gap:46px;width:max-content;animation:mq 34s linear infinite;font-family:Cinzel,serif;letter-spacing:.2em;font-size:15px}
@@ -122,7 +111,6 @@ h2{font-size:clamp(28px,4vw,44px);text-align:center;font-weight:900;line-height:
 .dec{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:50px}
 .pair{position:relative;background:linear-gradient(160deg,var(--soft),var(--card));border-radius:30px;height:440px;display:flex;align-items:flex-end;justify-content:center;gap:30px;padding-bottom:40px;border:1px solid var(--line)}
 .pair img.b{height:78%;filter:drop-shadow(0 26px 24px rgba(0,0,0,.2))}
-.pair .dwrap{width:92px}
 .pair .eq{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-family:Cinzel,serif;letter-spacing:.2em;font-size:13px;color:var(--gold);background:var(--card);padding:6px 16px;border-radius:30px;border:1px solid var(--line);white-space:nowrap}
 .steps{display:grid;gap:16px}
 .step{display:flex;gap:18px;align-items:flex-start;background:var(--card);padding:20px 22px;border-radius:20px;border:1px solid var(--line)}
@@ -139,10 +127,8 @@ h2{font-size:clamp(28px,4vw,44px);text-align:center;font-weight:900;line-height:
 .card.in{opacity:1;transform:none}
 .card:hover{box-shadow:0 22px 44px rgba(60,40,10,.12)}
 .tile{position:relative;height:290px;background:radial-gradient(circle at 50% 60%,#fff 0,var(--tb) 75%);display:flex;align-items:flex-end;justify-content:center;gap:10px;padding-bottom:22px;overflow:hidden}
-.tile .main{height:80%;max-width:62%;object-fit:contain;filter:drop-shadow(0 20px 18px rgba(0,0,0,.2));transition:transform .5s}
+.tile .main{height:84%;max-width:80%;object-fit:contain;filter:drop-shadow(0 20px 18px rgba(0,0,0,.2));transition:transform .5s}
 .card:hover .tile .main{transform:translateY(-6px) rotate(-2deg)}
-.tile .dwrap{width:62px;flex:none;transition:transform .5s}
-.card:hover .tile .dwrap{transform:translateY(-10px) rotate(4deg)}
 .tile .gw{position:absolute;top:14px;inset-inline:0;text-align:center;font-family:Cinzel,serif;font-weight:900;font-size:56px;color:var(--tc);opacity:.08;direction:ltr;white-space:nowrap;overflow:hidden}
 .badge{position:absolute;top:14px;right:14px;background:#1d1812;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;z-index:2}
 .gen{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.85);color:#1d1812;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;z-index:2}
@@ -150,7 +136,8 @@ h2{font-size:clamp(28px,4vw,44px);text-align:center;font-weight:900;line-height:
 .br{font-family:Cinzel,serif;font-size:12px;letter-spacing:.2em;color:var(--gold);direction:ltr;text-align:right}
 .body h3{font-size:19px;direction:ltr;text-align:right;margin:2px 0}
 .notes{color:var(--mute);font-size:13.5px}
-.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.opt{font-size:12.5px;font-weight:700;color:var(--gold);margin-top:6px}
+.sizes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:14px 0}
 .sizes button{border:1px solid var(--line);border-radius:12px;padding:6px 2px;font-size:13px;font-weight:700;transition:.2s;background:var(--bg)}
 .sizes button small{display:block;font-size:11px;color:var(--mute);font-weight:600}
 .sizes button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
@@ -163,7 +150,6 @@ h2{font-size:clamp(28px,4vw,44px);text-align:center;font-weight:900;line-height:
 .coffret h2{text-align:right}.coffret .sub{text-align:right;margin-inline:0;color:#6b5e50}
 .big{font-size:40px;font-weight:900;margin-top:16px}.big s{font-size:20px;color:#9a8c7c;font-weight:600}
 .fan{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:center}
-.fan .dwrap{width:70px;position:absolute;bottom:10px;transform-origin:50% 120%}
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
 .t{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center}
@@ -201,13 +187,12 @@ footer .serif{display:block;font-size:26px;color:var(--ink);font-weight:900;dire
  .slideinfo p{margin:auto;font-size:15px}
  .priceRow,.hbtns{justify-content:center}
  .priceRow{margin:14px 0 18px}.pchip{min-width:110px;padding:8px 12px}.pchip b{font-size:19px}
- .stage .dwrap{left:12%;width:16%}
  .floaty.a{display:none}
  .dec,.coffret{grid-template-columns:1fr}.coffret{padding:30px 22px}
  .trust{grid-template-columns:1fr 1fr}
  .sec{padding:70px 0}
 }
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}.tile{height:210px}.tile .dwrap{width:44px}.body{padding:12px}.body h3{font-size:15px}.sizes button{font-size:11px}.price{font-size:18px}.add{padding:7px 10px;font-size:12px}.buy{flex-direction:column;align-items:stretch;gap:8px;text-align:center}.notes{display:none}.trust{grid-template-columns:1fr}.brand small{display:none}.hero .giant span{font-size:28vw}.slideinfo h1{font-size:34px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}.tile{height:210px}.opt{font-size:11px}.body{padding:12px}.body h3{font-size:15px}.sizes button{font-size:11px}.price{font-size:18px}.add{padding:7px 10px;font-size:12px}.buy{flex-direction:column;align-items:stretch;gap:8px;text-align:center}.notes{display:none}.trust{grid-template-columns:1fr}.brand small{display:none}.hero .giant span{font-size:28vw}.slideinfo h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -235,7 +220,7 @@ footer .serif{display:block;font-size:26px;color:var(--ink);font-weight:900;dire
  <span class="floaty a"></span><span class="floaty b"></span><span class="floaty c"></span>
  <div class="hgrid">
   <div class="slideinfo" id="info"></div>
-  <div class="stage"><span class="shadow"></span><img class="bottle" id="hbottle" src="p/sauvage.webp" alt=""><div class="dwrap" id="hdec"></div></div>
+  <div class="stage"><span class="shadow"></span><img class="bottle" id="hbottle" src="p/sauvage.webp" alt=""></div>
  </div>
  <div class="ctrl"><button class="ar" id="next" aria-label="التالي">→</button><div class="dots" id="dots"></div><button class="ar" id="prev" aria-label="السابق">←</button></div>
 </section>
@@ -245,12 +230,12 @@ footer .serif{display:block;font-size:26px;color:var(--ink);font-weight:900;dire
 <section class="sec" id="decant"><div class="wrap">
  <span class="kicker">DÉCANT</span>
  <h2>شنو هو الديكانط؟</h2>
- <p class="sub">كناخدو البارفان من القرعة الأصلية ونعمرو بيه قرعة صغيرة ديال 10 مل فيها بخاخ، وعليها الإتيكيت ديال الماركة. نفس الريحة ونفس الجودة، بثمن صغير.</p>
+ <p class="sub">كناخدو البارفان من القرعة الأصلية ونعمرو بيه قرعة صغيرة ديال 10 مل فيها بخاخ. نفس الريحة ونفس الجودة، بثمن صغير.</p>
  <div class="dec">
-  <div class="pair reveal"><span class="eq" dir="ltr">100 ML → 10 ML</span><img class="b" src="p/bleu.webp" alt="Bleu de Chanel"><div class="dwrap" id="decV"></div></div>
+  <div class="pair reveal"><span class="eq" dir="ltr">100 ML → 10 ML</span><img class="b" src="p/bleu.webp" alt="Bleu de Chanel"></div>
   <div class="steps">
    <div class="step reveal"><b>01</b><div><h4>ختار البارفان</h4><p>رجال، نساء ولا نيش. كاين الأكثر مبيعاً فالعالم.</p></div></div>
-   <div class="step reveal"><b>02</b><div><h4>ختار الحجم</h4><p>ديكانط 10 مل، ولا 5 مل باش تجرب، ولا القرعة الأصلية كاملة.</p></div></div>
+   <div class="step reveal"><b>02</b><div><h4>ختار الحجم</h4><p>ديكانط 10 مل، ولا القرعة الأصلية كاملة.</p></div></div>
    <div class="step reveal"><b>03</b><div><h4>خلص عند الاستلام</h4><p>كنوصلو لجميع المدن، وكتخلص ملي توصلك السلعة.</p></div></div>
   </div>
  </div>
@@ -259,7 +244,7 @@ footer .serif{display:block;font-size:26px;color:var(--ink);font-weight:900;dire
 <section class="sec" id="shop" style="padding-top:20px"><div class="wrap">
  <span class="kicker">COLLECTION</span>
  <h2>البارفانات الأوريجينال</h2>
- <p class="sub">حدا كل قرعة الديكانط ديالها ديال 10 مل، بالإتيكيت ديال الماركة. ختار الحجم اللي بغيتي.</p>
+ <p class="sub">كل بارفان كاين منو جوج: ختار اللي بغيتي: ديكانط 10 مل ولا القرعة كاملة.</p>
  <div class="tools">
   <div class="tabs" id="tabs"><button class="on" data-f="all">الكل</button><button data-f="m">رجال</button><button data-f="f">نساء</button><button data-f="u">يونيسكس ونيش</button></div>
   <input class="search" id="q" placeholder="قلب على بارفان… (Sauvage, Chanel…)">
@@ -272,9 +257,9 @@ footer .serif{display:block;font-size:26px;color:var(--ink);font-weight:900;dire
  <div class="coffret reveal">
   <div>
    <span class="kicker" style="text-align:right">COFFRET DÉCOUVERTE</span>
-   <h2>كوفري الاكتشاف: 5 ديكانط</h2>
-   <p class="sub">ختار 5 بارفانات اللي بغيتي، كل واحد فديكانط ديال 5 مل، فبواطة هدية. مزيان باش تلقى الريحة ديالك ولا تهديه.</p>
-   <div class="big">299 درهم <s>375 درهم</s></div>
+   <h2>كوفري الاكتشاف: 3 ديكانط</h2>
+   <p class="sub">ختار 3 بارفانات اللي بغيتي، كل واحد فديكانط ديال 10 مل، فبواطة هدية. مزيان باش تلقى الريحة ديالك ولا تهديه.</p>
+   <div class="big">290 درهم <s>330 درهم</s></div>
    <div style="margin-top:20px"><a class="btn" id="coffretBtn" href="#">بغيت الكوفري ←</a></div>
   </div>
   <div class="fan" id="fan"></div>
@@ -288,7 +273,7 @@ footer .serif{display:block;font-size:26px;color:var(--ink);font-weight:900;dire
  <div class="trust">
   <div class="t reveal"><i>🎥</i><h4>فيديو ديال الديكانط</h4><p>كنصورو الديكانط من القرعة الأصلية قدام الكاميرا، وكنصيفطوه ليك.</p></div>
   <div class="t reveal"><i>🔎</i><h4>الكود ديال القرعة</h4><p>كل قرعة أصلية عندها batch code تقدر تتأكد منو بنفسك.</p></div>
-  <div class="t reveal"><i>🏷️</i><h4>إتيكيت الماركة</h4><p>كل ديكانط عليه السمية ديال البارفان والماركة ديالو.</p></div>
+  <div class="t reveal"><i>🧪</i><h4>قرعة زجاج</h4><p>الديكانط فقرعة زجاج ببخاخ مزيان، ماشي بلاستيك.</p></div>
   <div class="t reveal"><i>💵</i><h4>خلص ملي توصلك</h4><p>الدفع عند الاستلام فجميع المدن ديال المغرب.</p></div>
  </div>
 </div></section>
@@ -343,11 +328,10 @@ const P=[
  {id:'n5',b:'CHANEL',n:'N°5 EDP',g:'f',notes:'ألدهيد، ورد، فانيلا',p:[75,140,1800],c:'#7a5a10'},
  {id:'goodgirl',b:'CAROLINA HERRERA',n:'Good Girl',g:'f',notes:'تونكا، كاكاو، ياسمين',p:[55,100,1200],c:'#1a2a5a'}
 ];
-const SZ=['5 مل','10 مل','القرعة'];
+const SZ=['','10 مل','القرعة كاملة'];
 const GEN={m:'رجال',f:'نساء',u:'يونيسكس'};
 const $=id=>document.getElementById(id);
 const SHORT={DIOR:'DIOR',CHANEL:'CHANEL','GIORGIO ARMANI':'ARMANI','JEAN PAUL GAULTIER':'JPG',CREED:'CREED','MAISON FRANCIS KURKDJIAN':'MFK','TOM FORD':'TOM FORD',VERSACE:'VERSACE',RABANNE:'RABANNE','YVES SAINT LAURENT':'YSL','LANCÔME':'LANCÔME','CAROLINA HERRERA':'CH'};
-function dec(p,ml){return `<div class="dv" style="--lc:${p.c}"><img src="p/vial.webp" alt="ديكانط ${p.n}" loading="lazy"><span class="liq"></span><span class="lab"><b>${SHORT[p.b]||p.b}</b><i>${p.n.replace(/ EDP$/,'')}</i><em>${ml||10}ML</em></span></div>`}
 const G=id=>P.find(p=>p.id==id);
 /* themes */
 const TH=[['ivory','عاجي','#faf7f2','#b8893b'],['rose','وردي','#fdf6f5','#c0707e'],['sage','أخضر','#f5f7f2','#6f8a5a'],['sky','سماوي','#f4f7fb','#3f6fa8'],['noir','كحل','#12100e','#d4a85a']];
@@ -384,7 +368,6 @@ $('dots').innerHTML=S.map((s,i)=>`<button aria-label="${i+1}"></button>`).join('
 function paint(i){const s=S[i],p=G(s.id),h=$('hero');
  h.style.setProperty('--sbg',s.bg);h.style.setProperty('--sink',s.ink);
  $('giant').textContent=s.w;$('hbottle').src='p/'+p.id+'.webp';$('hbottle').alt=p.b+' '+p.n;
- $('hdec').innerHTML='<span class="dtag">ديكانط 10 مل · '+p.p[1]+' د</span>'+dec(p);
  $('info').innerHTML=`<div class="num">0${i+1} / 0${S.length}</div><div class="bb">${p.b}</div><h1>${p.n}</h1><p>${s.t}</p>
  <div class="priceRow"><div class="pchip main"><small>ديكانط 10 مل</small><b>${p.p[1]} د</b></div><div class="pchip"><small>القرعة الأصلية</small><b>${p.p[2]} د</b></div></div>
  <div class="hbtns"><button class="btn" data-add="${p.id}">+ زيد الديكانط للسلة</button><a class="btn ghost" href="#shop">شوف كلشي</a></div>`;
@@ -401,8 +384,7 @@ $('hero').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx
 /* marquee, decant, fan */
 const brands=['DIOR','CHANEL','CREED','TOM FORD','ARMANI','YSL','VERSACE','LANCÔME','MFK','JEAN PAUL GAULTIER','CAROLINA HERRERA','RABANNE'];
 $('mq').innerHTML=[...brands,...brands].map(b=>`<span>${b} ✦</span>`).join('');
-$('decV').innerHTML=dec(G('bleu'));
-$('fan').innerHTML=['sauvage','br540','lveb','intensely','libre'].map((id,i)=>`<div class="dwrap" style="transform:rotate(${(i-2)*13}deg) translateY(${Math.abs(i-2)*6}px)">${dec(G(id),5)}</div>`).join('');
+$('fan').innerHTML=['sauvage','br540','lveb','intensely','libre'].map((id,i)=>`<img src="p/${id}.webp" alt="" style="position:absolute;bottom:${10+Math.abs(i-2)*8}px;height:${200-Math.abs(i-2)*30}px;left:calc(50% + ${(i-2)*70}px);transform:translateX(-50%) rotate(${(i-2)*8}deg);z-index:${5-Math.abs(i-2)};filter:drop-shadow(0 16px 14px rgba(0,0,0,.2))">`).join('');
 /* grid */
 let filt='all',q='';const sel={};
 function soft(c){return `color-mix(in srgb,${c} 16%,#fff)`}
@@ -412,10 +394,10 @@ function render(){
  $('grid').innerHTML=list.map(p=>{const s=sel[p.id]??1;return `<article class="card" data-id="${p.id}">
   <div class="tile" style="--tb:${soft(p.c)};--tc:${p.c}"><span class="gw">${SHORT[p.b]||p.b}</span>
    ${p.hot?'<span class="badge">الأكثر طلباً</span>':''}<span class="gen">${GEN[p.g]}</span>
-   <img class="main" src="p/${p.id}.webp" alt="${p.b} ${p.n}" loading="lazy"><div class="dwrap">${dec(p)}</div>
+   <img class="main" src="p/${p.id}.webp" alt="${p.b} ${p.n}" loading="lazy">
   </div>
-  <div class="body"><div class="br">${p.b}</div><h3>${p.n}</h3><div class="notes">${p.notes}</div>
-   <div class="sizes">${SZ.map((z,i)=>`<button class="${i==s?'on':''}" data-s="${i}">${z}<small>${p.p[i]} د</small></button>`).join('')}</div>
+  <div class="body"><div class="br">${p.b}</div><h3>${p.n}</h3><div class="notes">${p.notes}</div><div class="opt">ديكانط 10 مل · القرعة كاملة</div>
+   <div class="sizes">${[1,2].map(i=>`<button class="${i==s?'on':''}" data-s="${i}">${SZ[i]}<small>${p.p[i]} د</small></button>`).join('')}</div>
    <div class="buy"><div class="price">${p.p[s]} <small>درهم</small></div><button class="add">+ زيد للسلة</button></div>
   </div></article>`}).join('');
  requestAnimationFrame(()=>document.querySelectorAll('.card').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*50)));
@@ -430,7 +412,7 @@ $('grid').onclick=e=>{const card=e.target.closest('.card');if(!card)return;const
 let cart=[];try{cart=JSON.parse(localStorage.getItem('nafha_cart')||'[]')}catch(e){}
 function save(){try{localStorage.setItem('nafha_cart',JSON.stringify(cart))}catch(e){}}
 function add(id,s){const k=id+'|'+s;const it=cart.find(c=>c.k==k);if(it)it.q++;else cart.push({k,id,s,q:1});save();draw();toast('تزاد للسلة ✓')}
-function line(c){if(c.id=='coffret')return{n:'كوفري الاكتشاف (5 × 5 مل)',img:'p/vial.webp',pr:299,sz:'5 ديكانط'};const p=G(c.id);return{n:p.b+' '+p.n,img:c.s==2?'p/'+p.id+'.webp':'p/vial.webp',pr:p.p[c.s],sz:c.s==2?'القرعة كاملة':'ديكانط '+SZ[c.s]}}
+function line(c){if(c.id=='coffret')return{n:'كوفري الاكتشاف (3 × 10 مل)',img:'p/sauvage.webp',pr:290,sz:'3 ديكانط'};const p=G(c.id);return{n:p.b+' '+p.n,img:'p/'+p.id+'.webp',pr:p.p[c.s],sz:c.s==2?'القرعة كاملة':'ديكانط '+SZ[c.s]}}
 function draw(){
  $('count').textContent=cart.reduce((a,c)=>a+c.q,0);
  $('items').innerHTML=cart.length?cart.map((c,i)=>{const l=line(c);return `<div class="item"><img src="${l.img}" alt=""><div class="n"><b>${l.n}</b><small>${l.sz} · ${l.pr} درهم</small></div><div class="qty"><button data-i="${i}" data-d="-1">−</button>${c.q}<button data-i="${i}" data-d="1">+</button></div></div>`}).join(''):'<p style="color:var(--mute);text-align:center;padding:40px 0">السلة خاوية</p>';
