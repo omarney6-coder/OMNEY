@@ -35,8 +35,8 @@ nav a:hover{opacity:1;color:var(--accent)}
 .giant span{font-family:Anton,sans-serif;font-size:min(31vw,420px);line-height:.8;color:currentColor;opacity:.13;white-space:nowrap;transition:transform .9s cubic-bezier(.7,0,.3,1),opacity .5s}
 .hero.out .giant span{transform:translateY(40%);opacity:0}
 .plate{position:absolute;top:50%;left:43%;width:min(72vh,50vw);aspect-ratio:1;transform:translate(-50%,-47%);z-index:2}
-.plate .disc{width:100%;height:100%;display:grid;place-items:center;transition:transform 1s cubic-bezier(.7,0,.3,1),opacity .6s}
-.plate .disc img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 45px rgba(0,0,0,.45))}
+.plate .disc{width:100%;height:100%;position:relative;transition:transform 1s cubic-bezier(.7,0,.3,1),opacity .6s}
+.plate .disc img{position:absolute;inset:0;margin:auto;width:100%;height:92%;object-fit:contain;filter:drop-shadow(0 40px 45px rgba(0,0,0,.45))}
 .hero.out .plate .disc{transform:rotate(-140deg) scale(.4);opacity:0}
 .hero.in .plate .disc{animation:spinIn 1s cubic-bezier(.2,.8,.2,1)}
 @keyframes spinIn{from{transform:rotate(160deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
@@ -292,9 +292,9 @@ const slides=[
  {w:'PIZZA',bg:'#d62828',ink:'#fff',img:'f24',fa:'f19',fb:'f13',t:'بيتزا بيبيروني',d:'عجينة مخمّرة 48 ساعة، صلصة طماطم، موتزاريلا ذايبة وبيبيروني. مطيّبة فالفران ديال الحطب.',id:'p2'},
  {w:'BURGER',bg:'#151515',ink:'#fff',img:'f20',fa:'f8',fb:'f31',t:'برغر كلاسيك سماش',d:'لحم بقري مفروم عندنا، شيدر ذايب، خس، طماطم وصوص الدار فخبز بريوش.',id:'b1'},
  {w:'TACOS',bg:'#f4a300',ink:'#1a1200',img:'f12',fa:'f6',fb:'f0',t:'طاكوس دجاج حار',d:'طورتيا طرية، دجاج متبّل، صالصا حارة، أفوكا وليمونة خضرا.',id:'t2'},
- {w:'SUSHI',bg:'#0f3d3e',ink:'#fff',img:'f7',fa:'f28',fb:'f18',t:'بوط سوشي 24 قطعة',d:'ماكي وأورامكي بالسلمون والتونة، مقطّعين بيد الشيف. لجوج ولا كثر.',id:'u2'},
- {w:'CRISPY',bg:'#ecdcc0',ink:'#2b1a0e',img:'f30',fa:'f31',fb:'f16',t:'دجاج كريسبي',d:'دجاج متبّل ليلة كاملة، مقلي حتى كيولي ذهبي ومقرمش.',id:'c1'},
- {w:'SWEET',bg:'#f3b6c8',ink:'#3a0f1c',img:'f11',fa:'f4',fb:'f29',t:'سانداي شوكولا',d:'كريمة، شوكولا ذايبة، بسكوي مقرمش… باش تسالي الماكلة بحلاوة.',id:'s1'}
+ {w:'SUSHI',bg:'#0f3d3e',ink:'#fff',img:'n_sushi',fa:'n_roll',fb:'f28',t:'بلاطو سوشي فاللوح',d:'رولز بالسلمون، كريسبي رول وكاليفورنيا، مع الجنجبير والواسابي. كيتقدّم فاللوح بحال فالريسطو.',id:'u2'},
+ {w:'CRISPY',bg:'#ecdcc0',ink:'#2b1a0e',img:'n_chicken',fa:'n_wings',fb:'f31',t:'دجاج كريسبي',d:'دجاج متبّل ليلة كاملة، مقلي حتى كيولي ذهبي ومقرمش.',id:'c1'},
+ {w:'SWEET',bg:'#f3b6c8',ink:'#3a0f1c',img:'n_shake',fa:'n_cupcake',fb:'f4',t:'ميلك شيك أوريو',d:'شوكولا، كريمة مخفوقة وبسكوي أوريو… باش تسالي الماكلة بحلاوة.',id:'s1'}
 ];
 const BAD=new Set(['f1','f9','f10','f17','f22','f26','f27']);
 const pic=f=>BAD.has(f)?'img/'+f+'.jpg':'cut/'+f+'.webp';
@@ -315,10 +315,10 @@ const menu=[
  {id:'t3',c:'tacos',n:'طاكوس مكسيكي',d:'لحم مفتول، أناناس، ليمون',p:49,img:'f27',m:['spicy','fresh']},
  {id:'t4',c:'tacos',n:'طاكوس خضرا',d:'خضرة مشوية، أفوكا، صالصا',p:38,img:'f6',m:['fresh']},
  {id:'u1',c:'sushi',n:'كاليفورنيا رول (8 قطع)',d:'سلمون، أفوكا، خيار',p:65,img:'f18',m:['fresh','classic']},
- {id:'u2',c:'sushi',n:'بوط سوشي (24 قطعة)',d:'تشكيلة ماكي وأورامكي',p:189,img:'f7',m:['luxe'],b:'لجوج ولا كثر'},
+ {id:'u2',c:'sushi',n:'بلاطو سوشي فاللوح (16 قطعة)',d:'رولز مشكلة مع الجنجبير والواسابي',p:159,img:'n_sushi',m:['luxe'],b:'لجوج ولا كثر'},
  {id:'u3',c:'sushi',n:'نيغيري مشكل',d:'سلمون وتونة على روز',p:79,img:'f28',m:['fresh','luxe']},
  {id:'u4',c:'sushi',n:'بلاطو سوشي (32 قطعة)',d:'ماكي، نيغيري، رولز',p:249,img:'f26',m:['luxe']},
- {id:'c1',c:'crispy',n:'دجاج كريسبي (4 قطع)',d:'متبّل ليلة كاملة',p:59,img:'f30',m:['classic','spicy']},
+ {id:'c1',c:'crispy',n:'دجاج كريسبي (6 قطع)',d:'متبّل ليلة كاملة ومقرمش',p:59,img:'n_chicken',m:['classic','spicy']},
  {id:'c2',c:'crispy',n:'تندرز الدجاج',d:'6 قطع مع صوص',p:49,img:'f10',m:['classic']},
  {id:'c3',c:'crispy',n:'فريت',d:'بطاطا مقلية ذهبية',p:18,img:'f31',m:['classic']},
  {id:'c4',c:'crispy',n:'فريت بالبارميزان',d:'بارميزان، معدنوس، ثوم',p:28,img:'f16',m:['cheesy']},
@@ -328,7 +328,9 @@ const menu=[
  {id:'k4',c:'more',n:'بلاطو مشوي',d:'لحم مشوي، خضرة، صوصات',p:85,img:'f9',m:['smoky','luxe']},
  {id:'k5',c:'more',n:'رافيولي آسيوي',d:'8 قطع على البخار',p:55,img:'f3',m:['fresh']},
  {id:'k6',c:'more',n:'بوول صحي',d:'أفوكا، حمص، خضرة طرية',p:52,img:'f0',m:['fresh']},
- {id:'s1',c:'sweet',n:'سانداي شوكولا',d:'كريمة، شوكولا، بسكوي',p:35,img:'f11',m:['luxe']},
+ {id:'s1',c:'sweet',n:'ميلك شيك أوريو',d:'شوكولا، كريمة، أوريو',p:35,img:'n_shake',m:['luxe']},
+ {id:'s3',c:'sweet',n:'كاب كيك بالفريز',d:'كريمة الفريز والشوكولا البيضا',p:22,img:'n_cupcake',m:['classic']},
+ {id:'c5',c:'crispy',n:'أجنحة حارة (8 قطع)',d:'أجنحة دجاج بصوص حار',p:55,img:'n_wings',m:['spicy','smoky']},
  {id:'s2',c:'sweet',n:'كوكتيل فواكه (بلا كحول)',d:'فواكه طرية، ليمون، نعناع',p:28,img:'f4',m:['fresh']}
 ];
 const cats=[['all','كلشي'],['pizza','بيتزا'],['burger','برغر'],['tacos','طاكوس'],['sushi','سوشي'],['crispy','كريسبي وفريت'],['more','أطباق أخرى'],['sweet','حلو ومشروبات']];
