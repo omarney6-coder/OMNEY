@@ -141,29 +141,18 @@ h2{font-size:clamp(28px,4vw,44px);text-align:center;font-weight:900;line-height:
 .notes{color:var(--mute);font-size:13.5px}
 .opt{font-size:12.5px;font-weight:700;color:var(--gold);margin-top:6px}
 .sizes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 14px}
-.sizes button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:0;padding:12px 4px 10px;background:var(--card);transition:.3s;overflow:hidden}
-.sizes button::before{content:"";position:absolute;inset:3px;border:1px solid transparent;transition:.3s;pointer-events:none}
-.sizes button svg{width:22px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.3;margin-bottom:2px;transition:.3s}
-.sizes button .sl{font-family:Amiri,serif;font-size:16px;font-weight:700;line-height:1.2}
-.sizes button .sp{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--gold);line-height:1;direction:ltr}
-.sizes button .ck{position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));display:grid;place-items:center;font-size:10px;color:transparent;transition:.3s}
-.sizes button:hover{border-color:var(--gold)}
-.sizes button.on{background:#1d1812;border-color:#1d1812;color:#fff}
-.sizes button.on::before{border-color:color-mix(in srgb,var(--gold2) 55%,transparent)}
-.sizes button.on svg{stroke:var(--gold2)}
-.sizes button.on .sp{color:var(--gold2)}
-.sizes button.on .ck{background:var(--gold2);border-color:var(--gold2);color:#1d1812}
-.buy{display:flex;flex-direction:column;gap:10px}
-.price{display:flex;align-items:baseline;justify-content:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;border-top:1px solid var(--line);padding-top:10px}
-.price small{font-family:Amiri,serif;font-size:15px;color:var(--mute);font-weight:400}
-.price::before,.price::after{content:"✦";font-size:10px;color:var(--gold);align-self:center}
-.add{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;background:#1d1812;color:#fff;padding:13px 10px;border-radius:0;font-family:Amiri,serif;font-weight:700;font-size:17px;letter-spacing:.02em;overflow:hidden;transition:.3s}
-.add::before{content:"";position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--gold2) 45%,transparent);pointer-events:none}
-.add::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);transition:.7s}
-.add:hover::after{left:120%}
-.add:hover{background:#2b241b}
-.add svg{width:18px;height:18px;stroke:var(--gold2);fill:none;stroke-width:1.5}
-.add.done{background:var(--gold)}
+.sizes button{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:14px;padding:10px 4px;background:var(--bg);transition:.25s}
+.sizes button .sl{font-size:14px;font-weight:700;line-height:1.3}
+.sizes button .sp{font-size:13px;color:var(--mute);font-weight:600}
+.sizes button:hover{border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.sizes button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card));box-shadow:0 4px 14px color-mix(in srgb,var(--gold) 20%,transparent)}
+.sizes button.on .sp{color:var(--gold)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;line-height:1}
+.price small{font-family:Tajawal,sans-serif;font-size:13px;color:var(--mute);font-weight:500}
+.add{background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:30px;font-weight:700;font-size:14px;transition:.25s}
+.add:hover{background:var(--gold);color:#fff}
+.add.done{background:var(--gold);color:#fff}
 .empty{display:none;text-align:center;color:var(--mute);padding:40px}
 /* coffret */
 .coffret{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#f6ead4,#fdf8ef);color:#1d1812;border-radius:34px;padding:50px;border:1px solid #ecdcbc}
@@ -241,7 +230,7 @@ footer .serif{display:block;font-size:26px;color:var(--ink);font-weight:900;dire
  .trust{grid-template-columns:1fr 1fr}
  .sec{padding:70px 0}
 }
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}.tile{height:210px}.opt{font-size:11px}.body{padding:12px}.body h3{font-size:15px}.sizes{gap:5px}.sizes button{padding:10px 2px 8px}.sizes button svg{width:16px;height:22px}.sizes button .sl{font-size:13px}.sizes button .sp{font-size:15px}.sizes button .ck{width:13px;height:13px;top:4px;left:4px}.price{font-size:24px}.add{font-size:14px;padding:11px 6px}.add svg{width:15px}.notes{display:none}.trust{grid-template-columns:1fr}.brand small{display:none}.hero .giant span{font-size:28vw}.slideinfo h1{font-size:34px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}.tile{height:210px}.opt{font-size:11px}.body{padding:12px}.body h3{font-size:15px}.sizes{gap:6px}.sizes button .sl{font-size:11px;white-space:nowrap}.sizes button .sp{font-size:11.5px}.price{font-size:24px}.add{padding:9px 10px;font-size:13px}.buy{flex-direction:column;align-items:stretch;gap:8px;text-align:center}.notes{display:none}.trust{grid-template-columns:1fr}.brand small{display:none}.hero .giant span{font-size:28vw}.slideinfo h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -378,7 +367,6 @@ const P=[
  {id:'goodgirl',b:'CAROLINA HERRERA',n:'Good Girl',g:'f',notes:'تونكا، كاكاو، ياسمين',p:[55,100,1200],c:'#1a2a5a'}
 ];
 const SZ=['','10 مل','القرعة كاملة'];
-const ICO={1:'<svg viewBox="0 0 22 30"><rect x="8" y="1.5" width="6" height="5" rx="1"/><path d="M9.5 6.5v2h3v-2"/><rect x="6" y="8.5" width="10" height="20" rx="2.5"/><path d="M6 19h10"/></svg>',2:'<svg viewBox="0 0 22 30"><rect x="7.5" y="1.5" width="7" height="5" rx="1"/><path d="M9 6.5v2.5h4V6.5"/><rect x="2" y="9" width="18" height="19.5" rx="3"/><rect x="6" y="14" width="10" height="9" rx="1"/></svg>'};
 const GEN={m:'رجال',f:'نساء',u:'يونيسكس'};
 const $=id=>document.getElementById(id);
 const SHORT={DIOR:'DIOR',CHANEL:'CHANEL','GIORGIO ARMANI':'ARMANI','JEAN PAUL GAULTIER':'JPG',CREED:'CREED','MAISON FRANCIS KURKDJIAN':'MFK','TOM FORD':'TOM FORD',VERSACE:'VERSACE',RABANNE:'RABANNE','YVES SAINT LAURENT':'YSL','LANCÔME':'LANCÔME','CAROLINA HERRERA':'CH'};
@@ -447,8 +435,8 @@ function render(){
    <img class="main" src="p/${p.id}.webp" alt="${p.b} ${p.n}" loading="lazy">
   </div>
   <div class="body"><div class="br">${p.b}</div><h3>${p.n}</h3><div class="notes">${p.notes}</div>
-   <div class="sizes">${[1,2].map(i=>`<button class="${i==s?'on':''}" data-s="${i}"><span class="ck">✓</span>${ICO[i]}<span class="sl">${SZ[i]}</span><span class="sp">${p.p[i]} DH</span></button>`).join('')}</div>
-   <div class="buy"><div class="price">${p.p[s]} <small>درهم</small></div><button class="add"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>زيد للسلة</button></div>
+   <div class="sizes">${[1,2].map(i=>`<button class="${i==s?'on':''}" data-s="${i}"><span class="sl">${SZ[i]}</span><span class="sp">${p.p[i]} درهم</span></button>`).join('')}</div>
+   <div class="buy"><div class="price">${p.p[s]} <small>درهم</small></div><button class="add">+ زيد للسلة</button></div>
   </div></article>`}).join('');
  requestAnimationFrame(()=>document.querySelectorAll('.card').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*50)));
 }
@@ -457,7 +445,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dat
 $('q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
 $('grid').onclick=e=>{const card=e.target.closest('.card');if(!card)return;const id=card.dataset.id,p=G(id);
  const sb=e.target.closest('.sizes button');if(sb){sel[id]=+sb.dataset.s;card.querySelectorAll('.sizes button').forEach(x=>x.classList.toggle('on',x==sb));card.querySelector('.price').innerHTML=p.p[sel[id]]+' <small>درهم</small>';return}
- const ab=e.target.closest('.add');if(ab){add(id,sel[id]??1);ab.classList.add('done');ab.lastChild.textContent='تزاد ✓';setTimeout(()=>{ab.classList.remove('done');ab.lastChild.textContent='زيد للسلة'},1400)}};
+ const ab=e.target.closest('.add');if(ab){add(id,sel[id]??1);ab.classList.add('done');ab.textContent='تزاد ✓';setTimeout(()=>{ab.classList.remove('done');ab.textContent='+ زيد للسلة'},1400)}};
 /* cart */
 let cart=[];try{cart=JSON.parse(localStorage.getItem('nafha_cart')||'[]')}catch(e){}
 function save(){try{localStorage.setItem('nafha_cart',JSON.stringify(cart))}catch(e){}}
