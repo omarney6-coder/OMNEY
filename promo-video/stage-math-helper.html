@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>stage</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@500;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b3a82;--mark:#ffe96b;--paper:#fbfcff;--line:#c9d8ee;--ok:#1f7a4d;--red:#d9534f}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Cairo,sans-serif;color:#fff;background:var(--ink)}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.scene.on{opacity:1}
+.pop{transform:translateY(40px) scale(.96);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.on .pop{transform:none;opacity:1}
+.d1{transition-delay:.25s}.d2{transition-delay:.5s}.d3{transition-delay:.8s}.d4{transition-delay:1.1s}
+.notebook{background-color:var(--paper);background-image:linear-gradient(var(--line) 2px,transparent 2px),linear-gradient(90deg,var(--line) 2px,transparent 2px);background-size:100% 48px,48px 100%}
+.ink{background:var(--ink)}
+.title{position:absolute;inset-inline:60px;text-align:center}
+h1{font-size:100px;line-height:1.15;margin:0;font-weight:900}
+h2{font-size:72px;line-height:1.2;margin:0;font-weight:900}
+.mark{background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 10px;color:var(--ink)}
+.yellow{color:var(--mark)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.giant{position:absolute;inset:0;font-family:Caveat,cursive;color:#fff;opacity:.08;font-size:230px;line-height:1}
+.giant span{position:absolute}
+/* paper sheet */
+.sheet{position:absolute;left:150px;width:780px;height:520px;border-radius:10px;box-shadow:0 40px 80px rgba(0,0,0,.45);transform:rotate(-3deg)}
+.sheet .hw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Caveat,cursive;font-size:170px;color:var(--ink);direction:ltr}
+.sheet .q{position:absolute;top:24px;right:40px;font-size:44px;color:var(--red);font-weight:900}
+/* phone */
+.phone{position:absolute;left:220px;width:640px;height:1300px;border-radius:80px;background:#0c0f18;padding:22px;box-shadow:0 60px 120px rgba(0,0,0,.55)}
+.scr{position:relative;width:100%;height:100%;border-radius:60px;overflow:hidden;color:#1c2233}
+.notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:170px;height:40px;border-radius:30px;background:#0c0f18;z-index:5}
+.appbar{display:flex;align-items:center;gap:16px;padding:80px 34px 18px}
+.appbar img{width:78px;height:78px}
+.appbar b{font-family:"Aref Ruqaa",serif;font-size:50px;color:var(--ink);line-height:1.1}
+.appbar small{display:block;font-size:24px;color:#46506a}
+.panel{margin:12px 30px;background:#fff;border:3px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.btn{display:block;width:100%;text-align:center;border-radius:8px;font-weight:900;font-size:36px;padding:20px;border:3px solid var(--ink)}
+.btn.p{background:var(--ink);color:#fff}
+.btn.s{background:#fff;color:var(--ink)}
+.field{border:3px solid #9db6dc;border-radius:8px;padding:16px 20px;font-size:44px;direction:ltr;text-align:left;color:var(--ink);font-weight:700;background:#fff}
+.lbl{font-size:26px;color:#46506a;margin:14px 0 8px;font-weight:700}
+.chip{display:inline-block;background:var(--mark);color:var(--ink);font-weight:900;border-radius:6px;padding:4px 14px;font-size:28px}
+/* camera */
+.cam{position:absolute;inset:0;background:#222}
+.cam .sheet{left:40px;top:330px;width:520px;height:380px;transform:rotate(-2deg)}
+.cam .sheet .hw{font-size:120px}
+.frame{position:absolute;left:50px;right:50px;top:300px;height:440px;border:6px solid var(--mark);border-radius:24px}
+.scan{position:absolute;left:56px;right:56px;height:8px;background:var(--mark);box-shadow:0 0 30px var(--mark);top:310px;animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{to{top:720px}}
+.shutter{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:140px;height:140px;border-radius:50%;border:10px solid #fff;background:rgba(255,255,255,.3)}
+.readout{position:absolute;left:30px;right:30px;bottom:270px;background:#fff;border-radius:18px;padding:22px;text-align:center;opacity:0;transform:translateY(30px);transition:.6s}
+.readout.show{opacity:1;transform:none}
+.readout small{display:block;font-size:28px;color:#46506a;font-weight:700}
+.readout b{font-size:60px;color:var(--ink);direction:ltr;display:inline-block}
+/* steps */
+.step{opacity:0;transform:translateX(-30px);transition:.5s;border-inline-start:8px solid var(--line);padding:6px 18px;margin:14px 0}
+.step.show{opacity:1;transform:none}
+.step .k{font-size:26px;font-weight:900;color:var(--red)}
+.step .t{font-size:30px;font-weight:700}
+.step .m{font-size:46px;font-weight:900;color:var(--ink);direction:ltr;display:block;text-align:left}
+.final{background:#e7f5ee;border:3px solid var(--ok);border-radius:10px;text-align:center;padding:14px;font-size:54px;font-weight:900;color:var(--ok);opacity:0;transform:scale(.8);transition:.5s}
+.final.show{opacity:1;transform:none}
+.why{background:#fff8cc;border-radius:10px;padding:12px 18px;font-size:28px;font-weight:700;margin-top:16px;opacity:0;transition:.5s}
+.why.show{opacity:1}
+/* sound */
+.wave{display:flex;gap:14px;justify-content:center;align-items:center;height:160px;margin-top:20px}
+.wave i{width:22px;border-radius:12px;background:var(--ink);animation:w 0.9s ease-in-out infinite alternate}
+@keyframes w{from{height:24px}to{height:140px}}
+.sub{position:absolute;inset-inline:60px;text-align:center;transition:opacity .5s}
+.levels{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.lv{background:#fff;color:var(--ink);font-weight:900;font-size:44px;border-radius:16px;padding:16px 30px;box-shadow:6px 6px 0 var(--mark);opacity:0;transform:translateY(30px) scale(.9);transition:.45s}
+.lv.show{opacity:1;transform:none}
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:40px;box-shadow:12px 12px 0 var(--mark);text-align:center}
+.stars{font-size:80px;letter-spacing:10px}
+.big{font-size:240px;font-weight:900;line-height:1;color:var(--mark)}
+.icons{display:flex;justify-content:center;gap:50px;margin-top:60px}
+.icons div{width:230px;height:230px;border-radius:40px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:110px;box-shadow:10px 10px 0 var(--mark)}
+.icons small{font-size:34px;font-weight:900}
+.url{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:24px 50px;font-size:46px;font-weight:900;direction:ltr;box-shadow:8px 8px 0 var(--mark)}
+.install{margin-top:50px;font-size:44px;font-weight:700}
+.install b{background:var(--mark);color:var(--ink);border-radius:10px;padding:2px 16px}
+</style>
+</head>
+<body>
+<!-- 1 hook -->
+<section class="scene ink" id="s1">
+  <div class="giant"><span style="top:60px;left:40px">+</span><span style="top:300px;right:60px">÷</span><span style="top:1350px;left:90px">x²</span><span style="top:1560px;right:120px">=</span><span style="top:900px;left:-20px">π</span><span style="top:780px;right:-10px">√</span></div>
+  <div class="title" style="top:300px">
+    <h1 class="pop">عندك تمرين<br>ديال <span class="yellow">الرياضيات</span>؟</h1>
+    <h2 class="pop d2" style="margin-top:40px">وما فهمتيهش؟ 🤔</h2>
+  </div>
+  <div class="sheet notebook pop d3" style="top:1040px"><div class="q">تمرين 1</div><div class="hw">2x + 5 = 11</div></div>
+</section>
+<!-- 2 scan -->
+<section class="scene ink" id="s2">
+  <div class="title pop" style="top:90px"><h2>صوّرو بالتيليفون 📷</h2></div>
+  <div class="phone pop d1" style="top:330px"><div class="scr">
+    <div class="notch"></div>
+    <div class="cam">
+      <div class="sheet notebook"><div class="hw">2x + 5 = 11</div></div>
+      <div class="frame"></div><div class="scan" id="scanline"></div>
+      <div class="readout" id="readout"><small>العملية اللي قريتها من الصورة</small><b>2x + 5 = 11</b></div>
+      <div class="shutter"></div>
+    </div>
+  </div></div>
+  <div class="title" style="top:1700px"><div class="pop d2" style="font-size:52px;font-weight:900">كيقراه <span class="yellow">بوحدو</span> ✨</div></div>
+</section>
+<!-- 3 steps -->
+<section class="scene ink" id="s3">
+  <div class="title pop" style="top:90px"><h2>الحل <span class="yellow">خطوة بخطوة</span></h2></div>
+  <div class="phone pop d1" style="top:330px"><div class="scr notebook">
+    <div class="notch"></div>
+    <div class="appbar"><img src="logo.svg"><div><b>العقل المدبر</b><small>هنا البداية</small></div></div>
+    <div class="panel">
+      <span class="chip">الإعدادي</span>
+      <div class="field" style="margin-top:14px">2x + 5 = 11</div>
+      <div class="step" id="st1"><div class="k">الخطوة 1</div><div class="t">نحيدو 5 من الجهتين</div><span class="m">2x = 11 − 5</span></div>
+      <div class="step" id="st2"><div class="k">الخطوة 2</div><div class="t">نحسبو</div><span class="m">2x = 6</span></div>
+      <div class="step" id="st3"><div class="k">الخطوة 3</div><div class="t">نقسمو الجهتين على 2</div><span class="m">x = 6 ÷ 2</span></div>
+      <div class="final" id="fin">✅ <span class="ltr">x = 3</span></div>
+      <div class="why" id="why">💡 علاش؟ باش يبقى <span class="ltr">x</span> بوحدو فجهة</div>
+    </div>
+  </div></div>
+</section>
+<!-- 4 voice + levels + practice -->
+<section class="scene ink" id="s4">
+  <div class="sub" id="p1" style="top:0;bottom:0">
+    <div class="title pop" style="top:150px"><h2>كيقرا ليك الحل<br><span class="yellow">بالصوت</span> 🔊</h2></div>
+    <div class="phone pop d1" style="top:560px;height:1000px"><div class="scr notebook">
+      <div class="notch"></div>
+      <div class="appbar"><img src="logo.svg"><div><b>العقل المدبر</b><small>هنا البداية</small></div></div>
+      <div class="panel" style="text-align:center">
+        <div style="font-size:50px;font-weight:900;color:var(--ok)">✅ <span class="ltr">x = 3</span></div>
+        <div class="wave"><i></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.1s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i></div>
+        <div class="btn p" style="margin-top:20px">🔊 اسمع الحل</div>
+      </div>
+    </div></div>
+  </div>
+  <div class="sub" id="p2" style="top:0;bottom:0;opacity:0">
+    <div class="title" style="top:260px"><h2>من <span class="yellow">أول ابتدائي</span><br>حتى <span class="yellow">الباك</span> 🎓</h2></div>
+    <div class="title" style="top:720px"><div class="levels" id="levels">
+      <div class="lv">السنة 1</div><div class="lv">السنة 2</div><div class="lv">السنة 3</div><div class="lv">السنة 4</div><div class="lv">السنة 5</div><div class="lv">السنة 6</div><div class="lv">الإعدادي</div><div class="lv">الجذع المشترك</div><div class="lv">الباك</div>
+    </div></div>
+  </div>
+  <div class="sub" id="p3" style="top:0;bottom:0;opacity:0">
+    <div class="title" style="top:260px"><h2>🎯 <span class="yellow">تدرّب</span> بوحدك</h2></div>
+    <div class="title" style="top:620px"><div class="card">
+      <div style="font-size:36px;font-weight:700;color:#46506a">تمرين جديد · السنة 3</div>
+      <div style="font-size:110px;font-weight:900;direction:ltr;margin:20px 0">7 × 6 = ?</div>
+      <div class="btn p" style="font-size:44px">برافو! 👏 الجواب 42</div>
+      <div class="stars" style="margin-top:30px">⭐⭐⭐</div>
+      <div style="font-size:34px;font-weight:700">حليتي 3 تمارين اليوم</div>
+    </div></div>
+  </div>
+</section>
+<!-- 5 free + accessible -->
+<section class="scene ink" id="s5">
+  <div class="title" style="top:300px">
+    <div class="big pop">فابور</div>
+    <h2 class="pop d1" style="margin-top:70px;font-size:110px"><span class="ltr" style="background:var(--mark);color:var(--ink);border-radius:20px;padding:0 40px">100%</span></h2>
+    <h2 class="pop d2" style="margin-top:70px;font-size:60px">وساهل حتى للي<br>ما كيقدرش يكتب 🤲</h2>
+  </div>
+  <div class="title" style="top:1320px"><div class="icons pop d3"><div>📷<small>صوّر</small></div><div>🔊<small>سمع</small></div></div></div>
+</section>
+<!-- 6 CTA -->
+<section class="scene notebook" id="s6" style="color:var(--ink)">
+  <div class="title" style="top:260px">
+    <img src="logo.svg" class="pop" style="width:260px;height:260px">
+    <div class="pop d1" style="font-family:'Aref Ruqaa',serif;font-size:120px;line-height:1.2;margin-top:20px">العقل المدبر</div>
+    <div class="pop d1" style="font-size:52px;font-weight:900;direction:ltr">Math Helper</div>
+  </div>
+  <div class="title" style="top:1060px">
+    <div class="pop d2"><span class="url">math-helper-app-theta.vercel.app</span></div>
+    <div class="install pop d3">زيدو فالتيليفون: <b>⋮</b> ← <b>Install app</b></div>
+    <div class="pop d4" style="margin-top:60px;font-size:48px;font-weight:900;color:var(--ok)">✅ فابور · بالعربية</div>
+  </div>
+</section>
+<!-- 7 personal -->
+<section class="scene notebook" id="s7" style="color:var(--ink)">
+  <div class="sub" id="q1" style="top:0;bottom:0">
+    <div class="title" style="top:420px"><div style="font-size:150px">🌙</div>
+      <h2 style="margin-top:20px">هاد التطبيق<br><span class="mark">صاوبتو أنا</span><br>وسهرت عليه</h2>
+      <div style="font-size:54px;font-weight:700;margin-top:60px;color:#46506a">باش نعطي للناس وسيلة<br>يستعملوها فالقراية ديالهم 📚</div></div>
+  </div>
+  <div class="sub" id="q2" style="top:0;bottom:0;opacity:0">
+    <div class="title" style="top:480px"><h2 style="color:#8a93a8"><s>ماشي غير الجواب وصافي</s></h2>
+      <h2 id="q2b" style="margin-top:80px;opacity:0;transition:opacity .5s">ولكن يوريك<br><span class="mark">كيفاش تحل</span> ✍️</h2></div>
+  </div>
+  <div class="sub" id="q3" style="top:0;bottom:0;opacity:0">
+    <div class="title" style="top:380px"><h2>ما فهمتيش<br>عند الأستاذ؟ 🤷</h2>
+      <div id="q3b" style="opacity:0;transition:opacity .5s;margin-top:90px"><img src="logo.svg" style="width:200px;height:200px">
+      <h2 style="margin-top:30px">يوريك الطريقة<br><span class="mark">بالدقة</span>، حتى تفهم 💡</h2></div></div>
+  </div>
+</section>
+<script>
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const $=id=>document.getElementById(id);
+const show=id=>document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id));
+let T0;const at=ms=>wait(Math.max(0,ms-(performance.now()-T0)));
+async function run(){
+  await document.fonts.ready;await wait(500);
+  document.title='START';T0=performance.now();
+  show('s1');
+  await at(4100);show('s2');
+  await at(6400);$('readout').classList.add('show');$('scanline').style.display='none';
+  await at(8400);show('s3');
+  await at(9200);$('st1').classList.add('show');
+  await at(10100);$('st2').classList.add('show');
+  await at(11000);$('st3').classList.add('show');
+  await at(11900);$('fin').classList.add('show');
+  await at(12500);$('why').classList.add('show');
+  await at(13450);show('s4');
+  await at(15750);$('p1').style.opacity=0;$('p2').style.opacity=1;
+  const lv=[...document.querySelectorAll('.lv')];for(const l of lv){l.classList.add('show');await wait(280);}
+  await at(19250);$('p2').style.opacity=0;$('p3').style.opacity=1;
+  await at(21900);show('s5');
+  await at(26600);show('s7');
+  await at(34600);$('q1').style.opacity=0;$('q2').style.opacity=1;
+  await at(37500);$('q2b').style.opacity=1;
+  await at(40100);$('q2').style.opacity=0;$('q3').style.opacity=1;
+  await at(43100);$('q3b').style.opacity=1;
+  await at(48500);show('s6');
+  await at(54500);document.title='DONE';
+}
+window.addEventListener('load',()=>setTimeout(run,300));
+</script>
+</body>
+</html>
