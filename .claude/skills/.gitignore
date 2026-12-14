@@ -3,3 +3,7 @@ node_modules/
 # and this repository is public, so they are not committed. See CLAUDE.md.
 scrolltide-ai-studio/library/*.md
 !scrolltide-ai-studio/library/INDEX.md
+
+# Remotion agent skills declare no licence for redistribution, and this repository is public,
+# so they are not committed. See CLAUDE.md for the restore command.
+remotion-*/

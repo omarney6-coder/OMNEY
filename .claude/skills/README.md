@@ -5,3 +5,6 @@ Marketing skills copied from https://github.com/alirezarezvani/claude-skills (fo
 Gemini skills (gemini-*) copied from https://github.com/akrindev/google-studio-skills (folder skills, commit aeec3b8), MIT license. They need a GEMINI_API_KEY to run.
 
 scrolltide-ai-studio copied from https://github.com/scrolltide/ai-studio-skill (folder skills, commit c8f31ea); see its LICENSE.
+
+Video skills video-director, video-beat-board, video-animatic, video-conform copied from https://github.com/alirezarezvani/claude-skills (folder video/skills), MIT.
+Remotion skills (remotion-*) come from https://github.com/remotion-dev/skills and are restored locally, not committed.

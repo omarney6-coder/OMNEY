@@ -37,6 +37,14 @@ end to end. This skill is that style, built with the Cardboard connector (`mcp__
 5. Never invent testimonials, prices or claims for a client; use only what the client said in the video.
 6. Reply in Darija, short: what the reel shows, what to change if they want.
 
+## Without Cardboard (local path)
+
+When the footage can't reach Cardboard, or Cardboard's captions can't write Arabic well, build the
+reel here instead: cards, word captions and shakes as a Remotion composition (`remotion-best-practices`,
+`remotion-captions`, `remotion-render`) or an HTML animatic rendered frame by frame (`video-animatic`),
+then finish loudness and export with `video-conform`. Cutting the speaker out needs a
+background-removal model locally; if none can be installed, keep the speaker in a rounded card instead.
+
 ## Not yet proven
 
 This style has not been run end to end yet. On the first real job, say so, and note here what
