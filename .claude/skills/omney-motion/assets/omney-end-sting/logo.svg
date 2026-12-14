@@ -1,0 +1,11 @@
+<svg id="LG" viewBox="0 0 600 420" width="100%">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a2f"/><stop offset=".35" stop-color="#f3d98b"/><stop offset=".6" stop-color="#b8955a"/><stop offset="1" stop-color="#f7e6b0"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="kc"><path id="khrect" d="M268.0,264.0 L268.0,155.78 A48.0,48.0 0 1 1 332.0,155.78 L332.0,264.0Z"/></clipPath>
+<mask id="lm"><rect width="600" height="420" fill="#000"/><path d="M232.0,264.0 L232.0,183.76 A96.0,96.0 0 1 1 368.0,183.76 L368.0,264.0" fill="none" stroke="#fff" stroke-width="30.0"/><path d="M268.0,264.0 L268.0,155.78 A48.0,48.0 0 1 1 332.0,155.78 L332.0,264.0Z" fill="#fff"/><text x="300" y="392" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="84" letter-spacing="22" fill="#fff">OMNEY</text></mask></defs>
+<path id="arc" d="M232.0,264.0 L232.0,183.76 A96.0,96.0 0 1 1 368.0,183.76 L368.0,264.0" fill="none" stroke="url(#gold)" stroke-width="30.0"/>
+<g clip-path="url(#kc)"><rect id="fill" x="268.0" y="72.0" width="64.0" height="192.0" fill="url(#gold)"/></g>
+<polygon id="st" points="300.00,102.00 305.27,107.27 312.73,107.27 312.73,114.73 318.00,120.00 312.73,125.27 312.73,132.73 305.27,132.73 300.00,138.00 294.73,132.73 287.27,132.73 287.27,125.27 282.00,120.00 287.27,114.73 287.27,107.27 294.73,107.27" fill="#111"/>
+<text id="wm" x="300" y="392" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="84" letter-spacing="22" fill="url(#gold)">OMNEY</text>
+<g mask="url(#lm)"><rect id="sh" x="-200" y="0" width="140" height="420" fill="url(#shine)" transform="skewX(-20)"/></g>
+</svg>

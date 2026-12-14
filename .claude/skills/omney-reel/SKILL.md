@@ -49,3 +49,12 @@ background-removal model locally; if none can be installed, keep the speaker in 
 
 This style has not been run end to end yet. On the first real job, say so, and note here what
 worked (recipe used, caption method for Arabic, sound choices) so the next reel is faster.
+
+## OMNEY end sting on every video (user's rule, 2026-12-14)
+
+Every video or edit made for the user ends with the OMNEY logo reveal (logo "4D": horseshoe-arch O,
+metallic gold on #111, OMNEY in Cormorant Garamond). Files are in
+`.claude/skills/omney-motion/assets/omney-end-sting/`: `omney-logo-reveal.mp4` (4 s, 1080x1920, with
+its sound), `logo_reveal.html` (seekable source, `window.__seek(t)`), `logo.svg` + `logo_seek.js` to
+build it into a page, `sting.wav`. Append it after the last shot, or build it into the end card.
+

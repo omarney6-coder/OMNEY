@@ -34,6 +34,14 @@ from them. Talking-head reels are `omney-reel`; this is everything animated with
    exists with `creative_list_voices`). Music and sound effects: Cardboard `search_music`, `search_sfx`.
 4. Finish with `video-conform` (loudness, captions, a checked MP4), then look at frames before sending.
 
+## OMNEY end sting on every video (user's rule, 2026-12-14)
+
+Every video or edit made for the user ends with the OMNEY logo reveal (logo "4D": horseshoe-arch O,
+metallic gold on #111, OMNEY in Cormorant Garamond). Files are in
+`.claude/skills/omney-motion/assets/omney-end-sting/`: `omney-logo-reveal.mp4` (4 s, 1080x1920, with
+its sound), `logo_reveal.html` (seekable source, `window.__seek(t)`), `logo.svg` + `logo_seek.js` to
+build it into a page, `sting.wav`. Append it after the last shot, or build it into the end card.
+
 ## House rules
 
 - **Client's look**: their colours and logo; fonts Amiri or Tajawal for Arabic, Cormorant Garamond for
