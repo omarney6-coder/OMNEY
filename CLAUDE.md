@@ -22,6 +22,7 @@ git clone --depth 1 https://github.com/scrolltide/ai-studio-skill /tmp/ai-studio
 ## Videos: use the omney-reel skill
 
 For a client's talking video turned into a reel, use `omney-reel` (`.claude/skills/omney-reel/`).
+For animated pieces without a speaker (product reveals, kinetic type, logo reveals), use `omney-motion`.
 Helpers: Cardboard's own skills (`sound-design`, `transitions`, `color-grade`, via `list_skills`),
 `video-director`, `video-animatic`, `video-conform`, `short-form-video`, and the Remotion skills.
 
