@@ -6,6 +6,8 @@ Branded online-store websites for Moroccan brands. Reply to the user in Moroccan
 
 For every website, landing page or demo built in this repo, use the `scrolltide-ai-studio` skill
 (`.claude/skills/scrolltide-ai-studio/`). The user asked for this on 2026-12-10.
+Alongside it, use `design-taste-frontend` (`.claude/skills/design-taste-frontend/`, added 2026-12-14)
+for design quality: its rules and its finish gate, so a site does not look generic or AI-made.
 
 - Unless the user asks otherwise, deliver one self-contained `index.html` per site (the skill's
   no-build-step path), like the existing demos: fast on phones and weak connections, Arabic/Darija RTL.

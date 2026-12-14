@@ -8,3 +8,4 @@ scrolltide-ai-studio copied from https://github.com/scrolltide/ai-studio-skill (
 
 Video skills video-director, video-beat-board, video-animatic, video-conform copied from https://github.com/alirezarezvani/claude-skills (folder video/skills), MIT.
 Remotion skills (remotion-*) come from https://github.com/remotion-dev/skills and are restored locally, not committed.
+design-taste-frontend (tasteskill 2.5.1) copied from the taste-skill-main archive the user sent on 2026-12-14 (folder skills/taste-skill), MIT, copyright Leonxlnx. Its photos keep their own licences (Unsplash License, Wikimedia Commons), listed in assets/photos/photos.json.
