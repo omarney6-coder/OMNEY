@@ -48,7 +48,13 @@ from them. Talking-head reels are `omney-reel`; this is everything animated with
   become a visible placeholder the user fills.
 - Reply in Darija, short: what the piece shows and what can change.
 
-## Not yet proven
+## What worked (first job, 2026-12-14: OMNEY's own 16 s ad)
 
-No piece has been made with this skill yet. On the first real job, say so, and note here what worked
-(tool used, fonts, timing) so the next one is faster.
+- Voice first: ElevenLabs `eleven_v3`, voice "Houssam" (id from `creative_list_voices`), one take. The
+  run status returns word start times: time every word and scene change to them.
+- Then one HTML page with `window.__seek(t)` (pure function of time, no CSS animations), Tajawal +
+  Cormorant Garamond from Google Fonts, rendered frame by frame at 1080x1920, 30 fps with Node
+  Playwright screenshots piped to ffmpeg; voice added with `loudnorm=I=-14`. About 30 s to render.
+- Check frames at every scene change before sending: off-screen elements peeked in at the frame edge
+  the first time, and a phone screenshot shorter than the screen left a white gap.
+- Leave out screenshots that show another company's brand (the perfume demo shows a Dior bottle).
