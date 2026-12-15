@@ -12,3 +12,4 @@ design-taste-frontend (tasteskill 2.5.1) copied from the taste-skill-main archiv
 img2threejs copied from https://github.com/img2threejs/img2threejs (commit fe2b550), Apache-2.0 (LICENSE kept in its folder). Its free path is procedural Three.js models in code; the textured GLB path needs a paid Tripo account and Blender, neither set up here. Its contributor CLAUDE.md and .github folder were not copied.
 - `find-skills`: from https://github.com/vercel-labs/skills (skills/find-skills), MIT, Vercel. Finds and installs skills with `npx skills`.
 - `ads-copy`: from https://github.com/THSK4U/ai-ads-claude (skills/ads-copy), MIT, Zubair Trabzada. Ad copy for Facebook, Instagram and TikTok, with Moroccan Darija mode (`--maroc`).
+- `mrlyes-premium-edit`: zip the user sent on 2026-12-15 (@mrLyes "Pause & Play" talking-head reel style, Darija). No licence for redistribution, so it is git-ignored and kept locally only: ask the user for the zip again in a new session.

@@ -1,2 +1,5 @@
 # Local secrets written by `elevenlabs onboard`
 /.env
+
+# mrlyes-premium-edit: shared by the user as a zip, no licence for redistribution; kept locally only
+/.claude/skills/mrlyes-premium-edit/
